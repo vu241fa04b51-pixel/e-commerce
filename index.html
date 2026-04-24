@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-COMMERCE | Quality Products for Every Budget</title>
+<meta name="description" content="E-COMMERCE - The place where you don't get premium but you will get valued products. Shop electronics, clothing, kitchen, books, home appliances & footwear.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fffdfc;--bg2:#fdf6ee;--card:#ffffff;--fg:#141414;--muted:#595959;
+  --gold:#e69100;--gold-light:#f0a630;--gold-dark:#c07800;
+  --border:hsl(40,15%,88%);--radius:12px;
+  --shadow-sm:0 2px 8px hsla(0,0%,0%,0.06);
+  --shadow-hover:0 16px 48px hsla(36,80%,50%,0.18),0 4px 12px hsla(0,0%,0%,0.08);
+}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+.gold-text{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gold-gradient{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+.glass{background:hsla(0,0%,100%,0.92);backdrop-filter:blur(16px);border-bottom:1px solid hsla(40,15%,88%,0.8);box-shadow:0 1px 3px hsla(0,0%,0%,0.05)}
+
+/* Navbar */
+nav.navbar{position:sticky;top:0;z-index:100;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto}
+.nav-wrap{position:sticky;top:0;z-index:100}.nav-wrap .glass{width:100%}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.nav-logo svg{width:24px;height:24px;color:var(--gold)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.cart-icon{position:relative;cursor:pointer;color:var(--fg);transition:color .2s}
+.cart-icon:hover{color:var(--gold)}
+.cart-icon svg{width:24px;height:24px}
+.cart-badge{position:absolute;top:-8px;right:-10px;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+
+/* Hero */
+.hero{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,hsl(40,40%,95%) 0%,var(--bg) 50%,hsl(40,40%,95%) 100%)}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,hsla(36,80%,50%,0.12) 0%,transparent 50%),radial-gradient(circle at 70% 80%,hsla(42,85%,58%,0.08) 0%,transparent 50%)}
+.hero-content{position:relative;text-align:center;padding:24px;animation:fadeIn .8s ease}
+.hero-content .sparkle{width:48px;height:48px;color:var(--gold);margin:0 auto 16px;filter:drop-shadow(0 2px 8px hsla(36,80%,50%,0.4))}
+.hero-content h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:700;letter-spacing:3px;margin-bottom:16px;filter:drop-shadow(0 2px 4px hsla(0,0%,0%,0.1))}
+.hero-content p{font-size:1.15rem;color:var(--muted);max-width:560px;margin:0 auto 32px;line-height:1.7}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:50px;font-size:1.1rem;font-weight:600;color:#fff;border:none;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px hsla(36,80%,50%,0.35)}
+.cta-btn:hover{opacity:.9;box-shadow:0 8px 24px hsla(36,80%,50%,0.45);transform:translateY(-2px)}
+.cta-btn svg{width:20px;height:20px;transition:transform .2s}
+.cta-btn:hover svg{transform:translateX(4px)}
+
+/* Grid */
+.section{max-width:1280px;margin:0 auto;padding:48px 24px}
+.section-title{font-size:2rem;font-weight:700;text-align:center;margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:48px}
+.grid{display:grid;gap:24px}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* Category Card */
+.cat-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border);cursor:pointer;transition:all .3s;box-shadow:var(--shadow-sm)}
+.cat-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-hover);border-color:var(--gold)}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat-card:hover img{transform:scale(1.1)}
+.cat-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,hsla(0,0%,8%,0.8) 0%,hsla(0,0%,8%,0.2) 50%,transparent 100%)}
+.cat-card .card-info{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.cat-card .card-info h2,.cat-card .card-info h3{font-size:1.5rem;font-weight:700;color:#fff}
+.cat-card .card-info p{font-size:.85rem;color:hsla(0,0%,100%,0.8);margin-top:4px}
+
+/* Product Card */
+.prod-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--card);transition:all .3s;box-shadow:var(--shadow-sm)}
+.prod-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-hover);border-color:var(--gold)}
+.prod-card .img-wrap{aspect-ratio:4/3;overflow:hidden}
+.prod-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod-card:hover img{transform:scale(1.1)}
+.prod-card .info{padding:16px}
+.prod-card .info h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-card .info .desc{font-size:.85rem;color:var(--muted);margin:6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-card .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.prod-card .price{font-size:1.2rem;font-weight:700}
+.add-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;color:#fff;border:none;cursor:pointer;transition:all .2s}
+.add-btn:hover{opacity:.88}
+.add-btn:active{transform:scale(.95)}
+.add-btn svg{width:16px;height:16px}
+
+/* Breadcrumb */
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);margin-bottom:32px;flex-wrap:wrap}
+.breadcrumb a:hover{color:var(--gold)}
+.breadcrumb svg{width:16px;height:16px}
+.breadcrumb .active{color:var(--gold)}
+
+/* Cart Page */
+.cart-item{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--card);margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.cart-item img{width:80px;height:80px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.cart-item .item-info{flex:1;min-width:0}
+.cart-item .item-info h3{font-family:'Playfair Display',serif;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .item-info p{font-size:.85rem;color:var(--muted)}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s}
+.qty-btn:hover{border-color:var(--gold)}
+.qty-val{width:32px;text-align:center;font-weight:600}
+.item-total{width:112px;text-align:right;font-size:1.1rem;font-weight:700;flex-shrink:0}
+.remove-btn{background:none;border:none;color:#e53e3e;cursor:pointer;transition:opacity .2s}
+.remove-btn:hover{opacity:.7}
+.remove-btn svg{width:20px;height:20px}
+.buy-now-btn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;font-size:.8rem;font-weight:700;color:#fff;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.buy-now-btn:hover{opacity:.88;transform:translateY(-1px)}
+.buy-now-btn svg{width:14px;height:14px}
+.cart-summary{margin-top:32px;padding:24px;border-radius:var(--radius);border:1px solid hsla(36,80%,50%,0.3);background:var(--card);box-shadow:var(--shadow-sm)}
+.cart-summary .total-row{display:flex;align-items:center;justify-content:space-between;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.cart-actions{display:flex;gap:16px;margin-top:24px}
+.cart-actions button,.cart-actions a{flex:1;padding:14px;border-radius:8px;font-size:.9rem;font-weight:600;text-align:center;cursor:pointer;transition:all .2s}
+.clear-btn{background:transparent;border:1px solid var(--border);color:var(--fg)}
+.clear-btn:hover{border-color:#e53e3e;color:#e53e3e}
+.shop-btn{color:#fff;border:none}
+.shop-btn:hover{opacity:.88}
+.empty-cart{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.empty-cart svg{width:64px;height:64px;color:var(--muted)}
+.empty-cart h1{font-size:2rem;font-weight:700}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 24px;border-radius:8px;color:#fff;font-weight:600;font-size:.9rem;z-index:200;animation:slideUp .3s ease;pointer-events:none}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 24px;text-align:center;margin-top:64px}
+.footer p{color:var(--muted);font-size:.85rem}
+
+/* Responsive */
+@media(max-width:640px){
+  .nav-links{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .cart-item{flex-wrap:wrap}
+  .item-total{width:auto}
+}
+
+/* ===== AUTH NAV ===== */
+.nav-right{display:flex;align-items:center;gap:16px}
+.auth-nav-btn{padding:7px 18px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.auth-nav-login{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.auth-nav-login:hover{background:var(--gold);color:#fff}
+.auth-nav-register{color:#fff}
+.auth-nav-register:hover{opacity:.88}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:24px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .2s;font-size:.85rem;font-weight:600}
+.user-btn:hover{border-color:var(--gold)}
+.user-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px hsla(0,0%,0%,0.12);min-width:180px;z-index:200;padding:6px;display:none}
+.user-dropdown.open{display:block;animation:slideUp .2s ease}
+.dropdown-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--fg);cursor:pointer;transition:background .15s}
+.dropdown-item:hover{background:var(--bg2)}
+.dropdown-item.danger{color:#e53e3e}
+.dropdown-item.danger:hover{background:hsl(0,90%,97%)}
+.dropdown-sep{height:1px;background:var(--border);margin:4px 0}
+.dropdown-item svg{width:16px;height:16px;color:var(--muted)}
+.dropdown-item.danger svg{color:#e53e3e}
+
+/* ===== CHECKOUT MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:hsla(0,0%,0%,0.55);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .25s ease}
+.modal-box{background:#fff;border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px hsla(0,0%,0%,0.22);animation:slideUp .3s ease}
+.modal-header{padding:28px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;font-size:1.2rem;line-height:1}
+.modal-close:hover{border-color:#e53e3e;color:#e53e3e}
+.modal-body{padding:24px 28px 28px}
+.modal-step{display:none}
+.modal-step.active{display:block;animation:fadeIn .25s ease}
+.step-indicator{display:flex;align-items:center;gap:8px;margin-bottom:28px}
+.step-dot{width:32px;height:32px;border-radius:50%;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--border);color:var(--muted);background:#fff;transition:all .3s}
+.step-dot.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.step-dot.active{border-color:var(--gold);color:var(--gold)}
+.step-line{flex:1;height:2px;background:var(--border);border-radius:2px;transition:background .3s}
+.step-line.done{background:var(--gold)}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--fg);margin-bottom:6px}
+.form-group label span{color:#e53e3e}
+.form-input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:'Inter',sans-serif;font-size:.9rem;color:var(--fg);background:#fff;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input.error{border-color:#e53e3e}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.payment-options{display:grid;gap:12px}
+.pay-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;background:#fff}
+.pay-opt:hover{border-color:var(--gold);background:hsl(40,100%,98%)}
+.pay-opt.selected{border-color:var(--gold);background:hsl(40,100%,97%)}
+.pay-opt input[type=radio]{accent-color:var(--gold);width:18px;height:18px;flex-shrink:0}
+.pay-opt .pay-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.pay-opt .pay-info .pay-name{font-weight:600;font-size:.9rem}
+.pay-opt .pay-info .pay-desc{font-size:.78rem;color:var(--muted);margin-top:2px}
+.upi-field{margin-top:12px;display:none}
+.upi-field.show{display:block}
+.card-fields{margin-top:12px;display:none}
+.card-fields.show{display:block}
+.order-summary-box{background:var(--bg2);border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid var(--border)}
+.order-summary-box h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:12px}
+.summary-item{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.summary-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;padding-top:10px;border-top:1px solid var(--border);margin-top:8px}
+.modal-footer{display:flex;gap:12px;margin-top:24px}
+.btn-back{flex:1;padding:13px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;color:var(--fg)}
+.btn-back:hover{border-color:var(--gold);color:var(--gold)}
+.btn-next{flex:2;padding:13px;border-radius:10px;border:none;font-weight:700;font-size:.95rem;color:#fff;cursor:pointer;transition:all .2s}
+.btn-next:hover{opacity:.88;transform:translateY(-1px)}
+.success-screen{text-align:center;padding:16px 0}
+.success-screen .checkmark{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem}
+.success-screen h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:8px}
+.success-screen p{color:var(--muted);margin-bottom:6px;font-size:.9rem}
+
+/* Tracking */
+.tracking-wrap{margin-top:24px;text-align:left}
+.tracking-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.tracking-header h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+.track-id{font-size:.78rem;color:var(--muted);background:var(--bg2);padding:4px 10px;border-radius:20px;border:1px solid var(--border)}
+.track-progress{display:flex;align-items:flex-start;justify-content:space-between;position:relative;margin-bottom:28px}
+.track-progress::before{content:'';position:absolute;top:18px;left:calc(10% + 4px);right:calc(10% + 4px);height:3px;background:var(--border);z-index:0;border-radius:2px}
+.track-progress-fill{position:absolute;top:18px;left:calc(10% + 4px);height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:1;border-radius:2px;transition:width 1s ease}
+.track-step{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;flex:1}
+.track-step-icon{width:36px;height:36px;border-radius:50%;border:3px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .4s}
+.track-step-icon.done{border-color:var(--gold);background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff}
+.track-step-icon.active{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px hsla(36,80%,50%,0.18);animation:pulse-track 1.5s infinite}
+@keyframes pulse-track{0%,100%{box-shadow:0 0 0 4px hsla(36,80%,50%,0.18)}50%{box-shadow:0 0 0 8px hsla(36,80%,50%,0.08)}}
+.track-step-label{font-size:.72rem;font-weight:600;color:var(--muted);text-align:center;line-height:1.3}
+.track-step-label.active{color:var(--gold)}
+.track-step-label.done{color:var(--fg)}
+.track-timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:14px;position:relative}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:15px;top:32px;width:2px;bottom:-2px;background:var(--border)}
+.tl-dot{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;z-index:1}
+.tl-dot.done{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff}
+.tl-dot.active{background:#fff;border:2px solid var(--gold);color:var(--gold)}
+.tl-dot.pending{background:var(--bg2);border:2px solid var(--border);color:var(--muted)}
+.tl-content{padding-bottom:20px;flex:1}
+.tl-content h5{font-size:.88rem;font-weight:700;margin-bottom:2px}
+.tl-content p{font-size:.78rem;color:var(--muted)}
+.tl-content .tl-time{font-size:.72rem;color:var(--gold);font-weight:600;margin-top:2px}
+.track-eta{background:linear-gradient(135deg,hsl(40,100%,97%),hsl(40,60%,95%));border:1px solid hsla(36,80%,50%,.25);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.track-eta-icon{font-size:1.6rem}
+.track-eta-info h5{font-size:.88rem;font-weight:700}
+.track-eta-info p{font-size:.78rem;color:var(--muted)}
+.track-eta-info span{color:var(--gold);font-weight:700}
+.order-id{font-weight:700;color:var(--gold);font-size:.95rem}
+.error-msg{font-size:.78rem;color:#e53e3e;margin-top:4px;display:none}
+.error-msg.show{display:block}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}.modal-box{border-radius:16px 16px 0 0;align-self:flex-end;max-height:95vh}}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<div class="nav-wrap"><div class="glass">
+<nav class="navbar">
+  <div class="nav-logo" onclick="navigate('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span class="gold-text">E-COMMERCE</span>
+  </div>
+  <div class="nav-links">
+    <a href="#" onclick="navigate('home');return false">Home</a>
+    <a href="#" onclick="navigate('categories');return false">Categories</a>
+  </div>
+  <div class="nav-right">
+    <!-- Auth buttons (shown when logged out) -->
+    <div id="auth-btns" style="display:flex;gap:8px">
+      <button class="auth-nav-btn auth-nav-login" onclick="window.location.href='login.html'">Sign In</button>
+      <button class="auth-nav-btn auth-nav-register gold-gradient" onclick="window.location.href='login.html#register'">Register</button>
+    </div>
+    <!-- User menu (shown when logged in) -->
+    <div class="user-menu" id="user-menu" style="display:none">
+      <button class="user-btn" onclick="toggleUserMenu()" id="user-menu-btn">
+        <div class="user-avatar gold-gradient" id="user-avatar">U</div>
+        <span id="user-name-nav">User</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="user-dropdown" id="user-dropdown">
+        <div class="dropdown-item" style="pointer-events:none;color:var(--muted);font-size:.78rem" id="user-email-nav"></div>
+        <div class="dropdown-sep"></div>
+        <div class="dropdown-item" onclick="navigate('cart');closeUserMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          My Cart
+        </div>
+        <div class="dropdown-sep"></div>
+        <div class="dropdown-item danger" onclick="logoutUser()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </div>
+      </div>
+    </div>
+    <!-- Cart icon -->
+    <div class="cart-icon" onclick="navigate('cart')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span id="cart-badge" class="cart-badge gold-gradient" style="display:none">0</span>
+    </div>
+  </div>
+</nav>
+</div></div>
+
+<main id="app"></main>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-overlay" class="modal-overlay" style="display:none" onclick="closeCheckoutOnOverlay(event)">
+  <div class="modal-box" id="checkout-modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Checkout</h2>
+      <button class="modal-close" onclick="closeCheckout()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot-1">1</div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step-dot" id="dot-2">2</div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step-dot" id="dot-3">3</div>
+      </div>
+      <!-- STEP 1 -->
+      <div class="modal-step active" id="step-1">
+        <div class="form-group"><label>Email Address <span>*</span></label><input class="form-input" id="chk-email" type="email" placeholder="you@example.com" oninput="clearErr('err-email')"/><div class="error-msg" id="err-email">Please enter a valid email address.</div></div>
+        <div class="form-group"><label>Full Name <span>*</span></label><input class="form-input" id="chk-name" type="text" placeholder="Your full name" oninput="clearErr('err-name')"/><div class="error-msg" id="err-name">Please enter your full name.</div></div>
+        <div class="form-group"><label>Phone Number <span>*</span></label><input class="form-input" id="chk-phone" type="tel" placeholder="+91 98765 43210" oninput="clearErr('err-phone')"/><div class="error-msg" id="err-phone">Please enter a valid phone number.</div></div>
+        <div class="form-group"><label>Delivery Address <span>*</span></label><textarea class="form-input" id="chk-address" rows="2" placeholder="House/Flat No, Street, Area" oninput="clearErr('err-address')" style="resize:vertical"></textarea><div class="error-msg" id="err-address">Please enter your delivery address.</div></div>
+        <div class="form-row">
+          <div class="form-group"><label>City <span>*</span></label><input class="form-input" id="chk-city" type="text" placeholder="City" oninput="clearErr('err-city')"/><div class="error-msg" id="err-city">Required.</div></div>
+          <div class="form-group"><label>PIN Code <span>*</span></label><input class="form-input" id="chk-pin" type="text" placeholder="500001" maxlength="6" oninput="clearErr('err-pin')"/><div class="error-msg" id="err-pin">6-digit PIN required.</div></div>
+        </div>
+        <div class="modal-footer"><button class="btn-next gold-gradient" onclick="goStep(2)">Continue to Payment</button></div>
+      </div>
+      <!-- STEP 2 -->
+      <div class="modal-step" id="step-2">
+        <div class="form-group">
+          <label>Select Payment Method <span>*</span></label>
+          <div class="payment-options">
+            <label class="pay-opt selected" id="opt-upi" onclick="selectPay('upi')"><input type="radio" name="payMethod" value="upi" checked/><div class="pay-icon" style="background:#e8f4fd">&#128241;</div><div class="pay-info"><div class="pay-name">UPI</div><div class="pay-desc">Google Pay, PhonePe, Paytm, BHIM</div></div></label>
+            <label class="pay-opt" id="opt-card" onclick="selectPay('card')"><input type="radio" name="payMethod" value="card"/><div class="pay-icon" style="background:#f0f0ff">&#128179;</div><div class="pay-info"><div class="pay-name">Credit / Debit Card</div><div class="pay-desc">Visa, Mastercard, RuPay</div></div></label>
+            <label class="pay-opt" id="opt-netbanking" onclick="selectPay('netbanking')"><input type="radio" name="payMethod" value="netbanking"/><div class="pay-icon" style="background:#f0fff4">&#127970;</div><div class="pay-info"><div class="pay-name">Net Banking</div><div class="pay-desc">All major Indian banks supported</div></div></label>
+            <label class="pay-opt" id="opt-cod" onclick="selectPay('cod')"><input type="radio" name="payMethod" value="cod"/><div class="pay-icon" style="background:#fffbea">&#128181;</div><div class="pay-info"><div class="pay-name">Cash on Delivery</div><div class="pay-desc">Pay when your order arrives</div></div></label>
+          </div>
+          <div class="upi-field show" id="upi-field"><label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;margin-top:12px">UPI ID <span style="color:#e53e3e">*</span></label><input class="form-input" id="chk-upi" type="text" placeholder="yourname@upi" oninput="clearErr('err-upi')"/><div class="error-msg" id="err-upi">Please enter a valid UPI ID.</div></div>
+          <div class="card-fields" id="card-fields">
+            <div class="form-group" style="margin-top:12px"><label>Card Number <span>*</span></label><input class="form-input" id="chk-cardno" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this);clearErr('err-cardno')"/><div class="error-msg" id="err-cardno">Enter a valid 16-digit card number.</div></div>
+            <div class="form-row"><div class="form-group"><label>Expiry <span>*</span></label><input class="form-input" id="chk-expiry" type="text" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this);clearErr('err-expiry')"/><div class="error-msg" id="err-expiry">Enter valid expiry.</div></div><div class="form-group"><label>CVV <span>*</span></label><input class="form-input" id="chk-cvv" type="password" placeholder="..." maxlength="4" oninput="clearErr('err-cvv')"/><div class="error-msg" id="err-cvv">Enter CVV.</div></div></div>
+            <div class="form-group"><label>Name on Card <span>*</span></label><input class="form-input" id="chk-cardname" type="text" placeholder="As printed on card" oninput="clearErr('err-cardname')"/><div class="error-msg" id="err-cardname">Required.</div></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button class="btn-back" onclick="goStep(1)">Back</button><button class="btn-next gold-gradient" onclick="goStep(3)">Review Order</button></div>
+      </div>
+      <!-- STEP 3 -->
+      <div class="modal-step" id="step-3">
+        <div class="order-summary-box"><h4>Order Summary</h4><div id="review-items"></div><div class="summary-total"><span>Total</span><span class="gold-text" id="review-total"></span></div></div>
+        <div class="order-summary-box"><h4>Delivery Details</h4><div class="summary-item"><span>Name</span><span id="rv-name" style="font-weight:600;color:var(--fg)"></span></div><div class="summary-item"><span>Email</span><span id="rv-email" style="font-weight:600;color:var(--fg)"></span></div><div class="summary-item"><span>Phone</span><span id="rv-phone" style="font-weight:600;color:var(--fg)"></span></div><div class="summary-item"><span>Address</span><span id="rv-address" style="font-weight:600;color:var(--fg);text-align:right;max-width:60%"></span></div></div>
+        <div class="order-summary-box"><h4>Payment</h4><div class="summary-item"><span>Method</span><span id="rv-payment" style="font-weight:600;color:var(--fg)"></span></div></div>
+        <div class="modal-footer"><button class="btn-back" onclick="goStep(2)">Back</button><button class="btn-next gold-gradient" onclick="placeOrder()" id="place-btn">Place Order</button></div>
+      </div>
+      <!-- STEP 4: Success -->
+      <div class="modal-step" id="step-4">
+        <div class="success-screen">
+          <div class="checkmark gold-gradient" style="color:#fff">&#10003;</div>
+          <h3 class="gold-text">Order Placed!</h3>
+          <p>Thank you for shopping with <strong>E-COMMERCE</strong></p>
+          <p>Confirmation sent to <strong id="success-email"></strong></p>
+          <p style="margin-top:4px">Order ID: <span class="order-id" id="success-orderid"></span></p>
+        </div>
+
+        <!-- TRACKING SECTION -->
+        <div class="tracking-wrap">
+          <div class="tracking-header">
+            <h4>&#128230; Live Order Tracking</h4>
+            <span class="track-id" id="track-id-label"></span>
+          </div>
+
+          <!-- ETA Banner -->
+          <div class="track-eta">
+            <div class="track-eta-icon">&#128666;</div>
+            <div class="track-eta-info">
+              <h5>Estimated Delivery</h5>
+              <p>Expected by <span id="track-eta-date"></span></p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="track-progress" id="track-progress-bar">
+            <div class="track-progress-fill" id="track-fill" style="width:0%"></div>
+            <div class="track-step">
+              <div class="track-step-icon done" id="ts-0">&#10003;</div>
+              <div class="track-step-label done">Order<br>Placed</div>
+            </div>
+            <div class="track-step">
+              <div class="track-step-icon" id="ts-1">&#128230;</div>
+              <div class="track-step-label" id="tsl-1">Confirmed</div>
+            </div>
+            <div class="track-step">
+              <div class="track-step-icon" id="ts-2">&#128230;</div>
+              <div class="track-step-label" id="tsl-2">Packed</div>
+            </div>
+            <div class="track-step">
+              <div class="track-step-icon" id="ts-3">&#128666;</div>
+              <div class="track-step-label" id="tsl-3">Shipped</div>
+            </div>
+            <div class="track-step">
+              <div class="track-step-icon" id="ts-4">&#127968;</div>
+              <div class="track-step-label" id="tsl-4">Delivered</div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="track-timeline" id="track-timeline"></div>
+        </div>
+
+        <button class="cta-btn gold-gradient" style="margin-top:24px;font-size:.9rem;padding:12px 32px;width:100%;justify-content:center" onclick="closeCheckout();navigate('home')">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const categories = [
+  {name:"Electronics",slug:"electronics",image:"https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=600&q=80",subcategories:[{name:"Smartphones",slug:"smartphones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"},{name:"Laptops",slug:"laptops",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80"},{name:"Audio",slug:"audio",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80"},{name:"Watches",slug:"watches",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80"}]},
+  {name:"Clothing",slug:"clothing",image:"https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=80",subcategories:[{name:"Men",slug:"men",image:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80"},{name:"Women",slug:"women",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80"},{name:"Kids",slug:"kids",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80"}]},
+  {name:"Kitchen Appliances",slug:"kitchen",image:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80",subcategories:[{name:"Microwave",slug:"microwave",image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80"},{name:"Air Fryer",slug:"air-fryer",image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80"}]},
+  {name:"Books",slug:"books",image:"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600&q=80",subcategories:[{name:"Story",slug:"story",image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80"},{name:"Thriller",slug:"thriller",image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80"},{name:"Biopic",slug:"biopic",image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80"}]},
+  {name:"Home Appliances",slug:"home-appliances",image:"https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",subcategories:[{name:"Refrigerator",slug:"refrigerator",image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80"},{name:"Washing Machine",slug:"washing-machine",image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80"},{name:"Air Conditioner",slug:"air-conditioner",image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80"}]},
+  {name:"Footwear",slug:"footwear",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",subcategories:[{name:"Men",slug:"men",image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80"},{name:"Women",slug:"women",image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80"},{name:"Kids",slug:"kids",image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80"}]}
+];
+
+const products = [
+  // ELECTRONICS - SMARTPHONES (30)
+  {id:"e-s-1",name:"Redmi A4 2025",description:"Budget 2025 smartphone with 6.8\" display and 5500mAh battery",price:5999,image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-2",name:"Realme Narzo 75",description:"2025 entry-level with 45W fast charging and 64MP camera",price:7499,image:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-3",name:"Samsung Galaxy A06 2025",description:"Reliable Samsung budget phone with One UI 7",price:8499,image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-4",name:"Poco M7 2025",description:"Performance budget phone with Dimensity 7025",price:9999,image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-5",name:"Moto G45 2026",description:"Clean Android with 50MP OIS camera",price:10999,image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-6",name:"Redmi Note 14",description:"Mid-range with AMOLED and 108MP camera",price:12999,image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-7",name:"Realme 13 Pro",description:"2025 powerhouse with Snapdragon 6 Gen 3",price:14999,image:"https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-8",name:"Samsung Galaxy A26 5G",description:"5G-ready mid-range with 3 years updates",price:16999,image:"https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-9",name:"Poco X7 2025",description:"Gaming-focused with 144Hz AMOLED",price:18999,image:"https://images.unsplash.com/photo-1580910051074-3eb694886f8b?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-10",name:"iQOO Z10 Turbo",description:"2025 performance with Snapdragon 7+ Gen 3",price:19999,image:"https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-11",name:"Redmi Note 14 Pro",description:"Pro-grade 200MP sensor with OIS",price:21999,image:"https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-12",name:"OnePlus Nord CE5",description:"2026 sleek with 80W SUPERVOOC charging",price:24999,image:"https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-13",name:"Samsung Galaxy A56 5G",description:"Premium mid-range with Exynos 1580 and IP67",price:27999,image:"https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-14",name:"Motorola Edge 60 Neo",description:"2025 edge display with 68W TurboPower",price:29999,image:"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-15",name:"Realme GT 6T 2025",description:"Flagship killer with Snapdragon 8s Gen 4",price:31999,image:"https://images.unsplash.com/photo-1567581935884-3349723552ca?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-16",name:"OnePlus 13R",description:"2025 flagship at mid-range price",price:39999,image:"https://images.unsplash.com/photo-1592286927505-1def25115558?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-17",name:"Nothing Phone (3a)",description:"2025 unique Glyph design with clean software",price:42999,image:"https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-18",name:"Pixel 10a",description:"Google's 2026 AI-first phone with Tensor G5",price:44999,image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-19",name:"Samsung Galaxy S25 FE",description:"Fan Edition 2025 with Galaxy AI",price:49999,image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-20",name:"OnePlus 13",description:"2025 flagship with Snapdragon 8 Elite",price:59999,image:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-21",name:"iPhone 16",description:"Apple 2025 with A18 chip and Apple Intelligence",price:69999,image:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-22",name:"Pixel 10 Pro",description:"Google 2026 flagship with AI photography",price:79999,image:"https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-23",name:"Samsung Galaxy S25",description:"2025 compact flagship with Galaxy AI",price:84999,image:"https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-24",name:"iPhone 16 Pro",description:"Pro camera with 48MP Fusion camera",price:99999,image:"https://images.unsplash.com/photo-1592286927505-1def25115558?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-25",name:"Samsung Galaxy S25+",description:"2025 large-screen flagship with S Pen",price:109999,image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-26",name:"iPhone 16 Pro Max",description:"Ultimate Apple with 6.9\" display and A18 Pro",price:119999,image:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-27",name:"Samsung Galaxy S25 Ultra",description:"2025 ultimate with 200MP and S Pen",price:134999,image:"https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-28",name:"Samsung Galaxy Z Flip 7",description:"2026 foldable with Flex Mode 3.0",price:144999,image:"https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-29",name:"Samsung Galaxy Z Fold 7",description:"2026 book-style foldable with AI",price:154999,image:"https://images.unsplash.com/photo-1580910051074-3eb694886f8b?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  {id:"e-s-30",name:"iPhone 17 Ultra",description:"2026 next-gen Apple flagship with A19 Pro",price:169999,image:"https://images.unsplash.com/photo-1592286927505-1def25115558?w=400&q=80",category:"electronics",subcategory:"smartphones"},
+  // ELECTRONICS - LAPTOPS (30)
+  {id:"e-l-1",name:"HP 15s 2025",description:"Budget laptop with Intel i3-1315U",price:22999,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-2",name:"Acer Aspire Go 15 2025",description:"Affordable 15.6\" FHD with 8GB RAM",price:25999,image:"https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-3",name:"Lenovo IdeaPad Slim 3 2025",description:"Slim with Ryzen 5 7520U",price:29999,image:"https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-4",name:"ASUS Vivobook Go 15 2025",description:"Student laptop with OLED option",price:32999,image:"https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-5",name:"Dell Inspiron 15 2025",description:"Reliable with 12th Gen Intel i5",price:36999,image:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-6",name:"HP Pavilion 14 2025",description:"Stylish with Intel Core Ultra 5",price:42999,image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-7",name:"Lenovo IdeaPad 5 Pro 2026",description:"2.8K OLED with Ryzen 7 8845HS",price:49999,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-8",name:"Acer Nitro V 15 2025",description:"Entry gaming with RTX 4050",price:54999,image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-9",name:"ASUS Vivobook S16 2025",description:"Premium ultrabook with Core Ultra 7",price:59999,image:"https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-10",name:"HP Victus 16 2025",description:"Gaming with RTX 4060 and 144Hz",price:64999,image:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-11",name:"Lenovo Legion 5i 2025",description:"Gaming with i7-14700HX and RTX 4060",price:74999,image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-12",name:"Dell XPS 13 2025",description:"Ultra-premium with Intel Core Ultra 7",price:84999,image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-13",name:"MacBook Air M4 2025",description:"Apple's thinnest with M4 chip",price:89999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-14",name:"ASUS ROG Strix G16 2025",description:"Gaming with RTX 5060 and 240Hz",price:99999,image:"https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-15",name:"HP Spectre x360 2025",description:"Convertible with OLED touchscreen",price:109999,image:"https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-16",name:"MacBook Air M4 15\" 2025",description:"Bigger screen with all-day battery",price:114999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-17",name:"Lenovo Yoga Pro 9i 2025",description:"Creator with mini-LED display",price:129999,image:"https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-18",name:"ASUS Zenbook S16 2025",description:"Ultra-thin with Ceraluminum and OLED",price:139999,image:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-19",name:"Dell XPS 16 2026",description:"Creator with Intel Core Ultra 9",price:149999,image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-20",name:"MacBook Pro 14\" M4 2025",description:"Pro with M4 chip and 18hr battery",price:159999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-21",name:"ASUS ROG Zephyrus G16 2025",description:"Ultra-slim gaming with RTX 5070 Ti",price:174999,image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-22",name:"MacBook Pro 14\" M4 Pro 2025",description:"Advanced M4 Pro for workflows",price:199999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-23",name:"Razer Blade 16 2025",description:"Premium gaming with RTX 5080",price:219999,image:"https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-24",name:"MacBook Pro 16\" M4 Pro 2025",description:"Large-screen pro with M4 Pro",price:239999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-25",name:"Lenovo ThinkPad X1 Carbon",description:"Business flagship with Intel vPro",price:249999,image:"https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-26",name:"MacBook Pro 16\" M4 Max 2025",description:"Maximum performance M4 Max",price:269999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-27",name:"ASUS ROG Strix SCAR 18 2025",description:"Desktop-class gaming with RTX 5090",price:289999,image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-28",name:"Dell Precision 7780 2025",description:"Workstation for AI and 3D rendering",price:309999,image:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-29",name:"MacBook Pro 16\" M4 Ultra 2026",description:"Apple's most powerful with M4 Ultra",price:329999,image:"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  {id:"e-l-30",name:"Razer Blade 18 2026",description:"Ultimate 18\" gaming with RTX 5090",price:349999,image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",category:"electronics",subcategory:"laptops"},
+  // ELECTRONICS - AUDIO (30)
+  {id:"e-a-1",name:"boAt Bassheads 100 2025",description:"Budget wired earphones with HD sound",price:399,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-2",name:"Realme Buds Wireless 3 Neo",description:"Affordable neckband with 30hr battery",price:699,image:"https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-3",name:"boAt Airdopes 101 2025",description:"TWS earbuds with 28hr playback",price:999,image:"https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-4",name:"JBL Tune 520BT 2025",description:"On-ear wireless with JBL Pure Bass",price:1999,image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-5",name:"OnePlus Nord Buds 3 Pro",description:"2025 TWS with 49dB ANC",price:2499,image:"https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-6",name:"Sony WI-C100 2025",description:"Lightweight neckband with 25hr battery",price:2999,image:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-7",name:"JBL Flip 6 2025",description:"Portable Bluetooth speaker IP67",price:4999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-8",name:"Samsung Galaxy Buds FE 2025",description:"ANC earbuds with Galaxy AI",price:5999,image:"https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-9",name:"JBL Charge 5 2025",description:"Powerbank speaker with 20hr playtime",price:7999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-10",name:"Nothing Ear (3) 2025",description:"Transparent design with LHDC 5.0",price:8999,image:"https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-11",name:"JBL Live 770NC 2025",description:"Over-ear ANC headphones",price:9999,image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-12",name:"Sony WF-C700N 2025",description:"Compact ANC earbuds with DSEE",price:11999,image:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-13",name:"Apple AirPods 4 2025",description:"Open-ear with H2 chip and spatial audio",price:14999,image:"https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-14",name:"JBL Xtreme 4 2025",description:"Massive portable speaker with Auracast",price:17999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-15",name:"Samsung Galaxy Buds 3 Pro",description:"Premium TWS with blade design",price:19999,image:"https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-16",name:"Sony WH-CH720N 2025",description:"Lightweight over-ear ANC 50hr battery",price:21999,image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-17",name:"AirPods 4 ANC 2025",description:"AirPods with Active Noise Cancellation",price:24999,image:"https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-18",name:"Bose SoundLink Max 2025",description:"Portable speaker with deep bass",price:27999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-19",name:"AirPods Pro 3 2025",description:"Pro earbuds with H3 chip",price:29999,image:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-20",name:"Sony WH-1000XM6 2025",description:"Industry-leading ANC with V2 processor",price:34999,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-21",name:"Bose QC Ultra Earbuds 2025",description:"Premium ANC with Immersive Audio",price:39999,image:"https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-22",name:"AirPods Max 2025",description:"Apple's premium over-ear with USB-C",price:44999,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-23",name:"Sonos Era 300 2025",description:"Spatial audio speaker with Dolby Atmos",price:49999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-24",name:"Bose QC Ultra Headphones 2025",description:"Best-in-class ANC over-ear",price:54999,image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-25",name:"Marshall Stanmore III 2025",description:"Iconic design wireless home speaker",price:59999,image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-26",name:"Sonos Arc 2025",description:"Premium soundbar with Dolby Atmos",price:64999,image:"https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-27",name:"B&O Beoplay H100",description:"2025 luxury over-ear titanium drivers",price:69999,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-28",name:"Devialet Phantom I 2025",description:"High-fidelity compact speaker",price:74999,image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-29",name:"Bose Soundbar Ultra 2025",description:"Flagship soundbar with spatial audio",price:79999,image:"https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&q=80",category:"electronics",subcategory:"audio"},
+  {id:"e-a-30",name:"B&O Beosound A5 2025",description:"Portable luxury 360° sound",price:89999,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",category:"electronics",subcategory:"audio"},
+  // ELECTRONICS - WATCHES (30)
+  {id:"e-w-1",name:"boAt Storm Call 3 2025",description:"Budget smartwatch with Bluetooth calling",price:1499,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-2",name:"Noise ColorFit Ultra 3 2025",description:"1.96\" AMOLED display with SpO2",price:1999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-3",name:"Fire-Boltt Phoenix Ultra 2025",description:"Always-on AMOLED 120+ sports modes",price:2499,image:"https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-4",name:"Amazfit Bip 5 2025",description:"GPS watch with 10-day battery",price:3999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-5",name:"Redmi Watch 5 Active",description:"2025 budget fitness tracker with GPS",price:4499,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-6",name:"OnePlus Watch 3 2025",description:"Snapdragon W5+ Wear OS AMOLED",price:6999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-7",name:"Samsung Galaxy Watch FE 2",description:"Affordable Galaxy Watch health tracking",price:9999,image:"https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-8",name:"Amazfit T-Rex Ultra 2 2025",description:"Rugged outdoor dual-band GPS",price:12999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-9",name:"Pixel Watch 3 2025",description:"Google's sleek smartwatch Fitbit AI",price:14999,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-10",name:"Samsung Galaxy Watch 7 2025",description:"BioActive sensor Wear OS 5",price:17999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-11",name:"Garmin Venu Sq 3 2025",description:"GPS fitness AMOLED display",price:19999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-12",name:"Apple Watch SE 3 2025",description:"Essential Apple Watch crash detection",price:22999,image:"https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-13",name:"Samsung Galaxy Watch Ultra 2",description:"Rugged titanium 100hr GPS battery",price:27999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-14",name:"Garmin Forerunner 265 2025",description:"Running AMOLED training readiness",price:29999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-15",name:"Apple Watch Series 11 2025",description:"Latest with blood pressure monitoring",price:34999,image:"https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-16",name:"Garmin Fenix 8 2025",description:"Premium multisport GPS solar charging",price:39999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-17",name:"Apple Watch Ultra 3 2025",description:"Adventure watch satellite SOS dive mode",price:44999,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-18",name:"Garmin Enduro 3 2025",description:"Ultra-endurance 300hr battery",price:49999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-19",name:"TAG Heuer Connected 2025",description:"Luxury smartwatch Swiss design",price:54999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-20",name:"Tissot PRX Powermatic 2025",description:"Swiss automatic 80hr power reserve",price:59999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-21",name:"Garmin MARQ Adventurer 2025",description:"Premium tool watch titanium case",price:62999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-22",name:"Longines HydroConquest 2025",description:"Swiss diving ceramic bezel",price:65999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-23",name:"Hamilton Khaki Aviation 2025",description:"Pilot's Swiss automatic movement",price:69999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-24",name:"Seiko Presage Sharp 2025",description:"Japanese artistry GMT complication",price:72999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-25",name:"Tudor Black Bay 58 2025",description:"Heritage dive in-house movement",price:74999,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-26",name:"Omega Seamaster Aqua Terra",description:"Swiss luxury Master Chronometer",price:79999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-27",name:"Breitling Chronomat 2025",description:"Sporty chronograph COSC certified",price:82999,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-28",name:"TAG Heuer Carrera 2025",description:"Iconic racing chronograph modern design",price:84999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-29",name:"Omega Speedmaster 2025",description:"Legendary moonwatch Co-Axial",price:87999,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",category:"electronics",subcategory:"watches"},
+  {id:"e-w-30",name:"Rolex Oyster Perpetual 2025",description:"Entry Rolex timeless precision",price:89999,image:"https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=400&q=80",category:"electronics",subcategory:"watches"},
+  // CLOTHING - MEN (30)
+  {id:"c-m-1",name:"Cotton Crew Neck Tee 2025",description:"Essential solid color premium cotton",price:299,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-2",name:"Slim Fit Polo 2025",description:"Classic polo breathable piqué",price:499,image:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-3",name:"Casual Henley Tee 2025",description:"Relaxed henley button placket",price:599,image:"https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-4",name:"Printed Graphic Tee 2025",description:"Trendy graphic on soft cotton",price:699,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-5",name:"Denim Slim Fit Jeans 2025",description:"Stretchable denim modern slim cut",price:999,image:"https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-6",name:"Chino Trousers 2025",description:"Smart casual chinos tapered fit",price:1199,image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-7",name:"Oxford Button-Down 2025",description:"Classic Oxford for work and weekends",price:1299,image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-8",name:"Jogger Track Pants 2025",description:"Comfortable joggers zippered pockets",price:1399,image:"https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-9",name:"Fleece Hoodie 2025",description:"Warm fleece kangaroo pocket",price:1599,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-10",name:"Linen Casual Shirt 2025",description:"Breathable linen for summer",price:1799,image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-11",name:"Cargo Shorts 2025",description:"Utility cargo multiple pockets",price:1999,image:"https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-12",name:"Bomber Jacket 2025",description:"Lightweight bomber ribbed collar",price:2299,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-13",name:"Formal Slim Fit Shirt 2025",description:"Wrinkle-free formal for office",price:2499,image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-14",name:"Denim Jacket 2025",description:"Classic trucker washed denim",price:2799,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-15",name:"Sweatshirt Crew Neck 2025",description:"Soft terry sweatshirt layering",price:2999,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-16",name:"Formal Trousers 2025",description:"Tailored fit professional wear",price:3299,image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-17",name:"Windbreaker Jacket 2025",description:"Water-resistant packable design",price:3699,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-18",name:"Wool Blend Sweater 2025",description:"Premium wool V-neck sweater",price:3999,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-19",name:"Blazer Sport Coat 2025",description:"Unstructured blazer smart casual",price:4499,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-20",name:"Puffer Jacket 2025",description:"Lightweight insulated puffer winter",price:4999,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-21",name:"Two-Piece Formal Suit 2025",description:"Classic fit polyester-viscose blend",price:5999,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-22",name:"Leather Belt & Wallet Set",description:"Genuine leather accessories combo",price:6999,image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-23",name:"Premium Linen Blazer 2025",description:"Breathable linen summer formals",price:7999,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-24",name:"Designer Polo Set 2025",description:"Pack of 3 premium polos assorted",price:8999,image:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-25",name:"Slim Fit Suit 2025",description:"Modern slim satin lapel",price:9999,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-26",name:"Wool Overcoat 2025",description:"Long wool blend winter elegance",price:10999,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-27",name:"Premium Down Jacket 2026",description:"700-fill goose down winter jacket",price:11999,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-28",name:"Italian Fit Formal Suit",description:"Tailored Italian pure wool",price:12999,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-29",name:"Cashmere Blend Coat 2026",description:"Luxurious cashmere-wool winter coat",price:13999,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",category:"clothing",subcategory:"men"},
+  {id:"c-m-30",name:"Designer Three-Piece Suit",description:"Complete 3-piece suit vest and tie",price:14999,image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",category:"clothing",subcategory:"men"},
+  // CLOTHING - WOMEN (30)
+  {id:"c-w-1",name:"Cotton Basic Tee 2025",description:"Soft cotton round neck solid colors",price:299,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-2",name:"Printed Kurti 2025",description:"Casual printed kurti everyday",price:499,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-3",name:"Palazzo Pants 2025",description:"Flowy palazzo rayon fabric",price:699,image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-4",name:"Crop Top Set 2025",description:"Trendy crop top matching bottoms",price:899,image:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a66?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-5",name:"Denim High-Waist Jeans 2025",description:"Stretchable high-waist skinny jeans",price:1099,image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-6",name:"Floral Midi Dress 2025",description:"Feminine floral print midi dress",price:1299,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-7",name:"Cotton Saree 2025",description:"Handloom cotton contrast border",price:1499,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-8",name:"Embroidered Kurti Set 2025",description:"Kurti with embroidered dupatta",price:1799,image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-9",name:"Wrap Dress 2025",description:"Classic wrap dress waist tie",price:1999,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-10",name:"Peplum Top 2025",description:"Stylish peplum georgette fabric",price:2199,image:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a66?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-11",name:"Blazer Dress 2025",description:"Power blazer dress office parties",price:2499,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-12",name:"Silk Blend Saree 2025",description:"Elegant silk blend zari work",price:2999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-13",name:"Leather Tote Bag 2025",description:"Vegan leather laptop compartment",price:3299,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-14",name:"Trench Coat 2025",description:"Classic double-breasted trench",price:3799,image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-15",name:"Anarkali Suit Set 2025",description:"Floor-length anarkali heavy dupatta",price:3999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-16",name:"Cocktail Dress 2025",description:"Shimmery cocktail evening events",price:4499,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-17",name:"Wool Cardigan 2025",description:"Oversized chunky knit cardigan",price:4999,image:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a66?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-18",name:"Embroidered Lehenga 2025",description:"Semi-stitched lehenga mirror work",price:5999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-19",name:"Formal Pantsuit 2025",description:"Tailored pantsuit professional women",price:6499,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-20",name:"Banarasi Saree 2025",description:"Handwoven Banarasi gold zari",price:6999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-21",name:"Designer Gown 2025",description:"Floor-length gown sequin embellishment",price:7999,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-22",name:"Pashmina Shawl 2025",description:"Pure pashmina hand embroidery",price:8999,image:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a66?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-23",name:"Silk Lehenga Set 2025",description:"Premium silk with blouse dupatta",price:9999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-24",name:"Winter Parka 2025",description:"Insulated parka faux fur hood",price:10999,image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-25",name:"Embroidered Saree 2025",description:"Heavy embroidery festivities",price:11499,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-26",name:"Designer Handbag 2025",description:"Structured designer genuine leather",price:11999,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-27",name:"Bridal Lehenga 2025",description:"Heavy bridal sequin thread work",price:12999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-28",name:"Cashmere Wrap 2026",description:"Pure cashmere wrap stole winter",price:13499,image:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a66?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-29",name:"Designer Saree 2025",description:"Exclusive designer ready blouse",price:13999,image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d44?w=400&q=80",category:"clothing",subcategory:"women"},
+  {id:"c-w-30",name:"Bridal Gown 2026",description:"Premium bridal gown train veil",price:14999,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80",category:"clothing",subcategory:"women"},
+  // CLOTHING - KIDS (30)
+  {id:"c-k-1",name:"Kids Cotton Tee 2025",description:"Soft cotton cartoon print",price:199,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-2",name:"Kids Shorts Set 2025",description:"Matching tee and shorts combo",price:349,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-3",name:"Kids Dungaree 2025",description:"Denim dungaree adjustable straps",price:499,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-4",name:"Kids Jogger Set 2025",description:"Tracksuit hoodie and joggers",price:699,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-5",name:"Kids Printed Dress 2025",description:"Floral printed frock for girls",price:799,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-6",name:"Kids Formal Shirt 2025",description:"Button-down special occasions",price:899,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-7",name:"Kids Raincoat 2025",description:"Waterproof fun patterns",price:999,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-8",name:"Kids Denim Jeans 2025",description:"Stretchable elastic waist",price:1099,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-9",name:"Kids Hoodie 2025",description:"Fleece hoodie cartoon character",price:1199,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-10",name:"Kids Party Dress 2025",description:"Sequin party dress for girls",price:1299,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-11",name:"Kids Winter Jacket 2025",description:"Padded winter jacket hood",price:1499,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-12",name:"Kids Ethnic Kurta Set 2025",description:"Kurta pajama festivals",price:1599,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-13",name:"Kids Lehenga 2025",description:"Mini lehenga choli girls",price:1699,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-14",name:"Kids Blazer Set 2025",description:"Formal blazer shirt trousers",price:1899,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-15",name:"Kids Swim Set 2025",description:"UV protection swimwear cap",price:1999,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-16",name:"Kids Romper 2025",description:"Playful romper snap buttons",price:2099,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-17",name:"Kids Puffer Vest 2025",description:"Sleeveless insulated vest",price:2299,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-18",name:"Kids Snow Suit 2025",description:"All-in-one snow suit winter",price:2499,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-19",name:"Kids School Uniform Set",description:"Complete school uniform tie",price:2699,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-20",name:"Kids Tracksuit Nike 2025",description:"Premium branded tracksuit",price:2999,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-21",name:"Kids Designer Frock 2025",description:"Hand-embroidered designer frock",price:3199,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-22",name:"Kids Sherwani 2025",description:"Festive sherwani churidar",price:3399,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-23",name:"Kids Parka Jacket 2025",description:"Heavy-duty extreme cold",price:3599,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-24",name:"Kids Lehenga Set 2025",description:"Designer lehenga embroidered dupatta",price:3799,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-25",name:"Kids Down Jacket 2025",description:"Lightweight goose down",price:3999,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-26",name:"Kids Tuxedo Set 2025",description:"Complete tuxedo bow tie shoes",price:4199,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-27",name:"Kids Flower Girl Dress",description:"Flower girl tulle skirt",price:4299,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-28",name:"Kids Designer Kurta Set",description:"Premium hand-embroidered kurta",price:4499,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-29",name:"Kids Winter Bundle 2026",description:"Jacket gloves cap scarf combo",price:4799,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",category:"clothing",subcategory:"kids"},
+  {id:"c-k-30",name:"Kids Premium Sherwani Set",description:"Royal sherwani mojri accessories",price:4999,image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",category:"clothing",subcategory:"kids"},
+  // KITCHEN - MICROWAVE (30)
+  {id:"k-m-1",name:"Bajaj Solo Microwave 2025",description:"17L solo basic heating",price:3999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-2",name:"Samsung Solo 20L 2025",description:"Compact ceramic cavity",price:5499,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-3",name:"LG Solo 20L 2025",description:"i-Wave even cooking",price:5999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-4",name:"Panasonic Solo 20L 2025",description:"800W with 5 power levels",price:6499,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-5",name:"IFB Solo 23L 2025",description:"Overload protector express cooking",price:6999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-6",name:"Samsung Grill 23L 2025",description:"Grill Browning Plus",price:7999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-7",name:"LG Grill 20L 2025",description:"Quartz heater crispy grilling",price:8499,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-8",name:"Whirlpool Grill 25L 2025",description:"Crisp function crunchy snacks",price:9999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-9",name:"IFB Grill 25L 2025",description:"Combination cooking starter kit",price:10999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-10",name:"Samsung Convection 23L 2025",description:"Slim Fry healthy cooking",price:12999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-11",name:"LG Charcoal Convection 28L",description:"Charcoal heater tandoori",price:13999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-12",name:"IFB Convection 23L 2025",description:"301 auto cook steam clean",price:14999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-13",name:"Panasonic Convection 27L",description:"Inverter precise cooking",price:15999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-14",name:"Whirlpool Convection 25L",description:"Flexi Cook multi-stage",price:16999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-15",name:"Samsung Smart Convection 28L",description:"WiFi SmartThings app",price:18999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-16",name:"IFB Convection 30L 2025",description:"Large capacity rotisserie",price:19999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-17",name:"LG Smart Inverter 32L 2025",description:"NeoChef scan-to-cook",price:21999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-18",name:"Panasonic Inverter 32L",description:"Flatbed turbo defrost",price:23999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-19",name:"Samsung Bespoke 32L 2025",description:"Customizable AI Cook",price:25999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-20",name:"Bosch Convection 28L 2025",description:"German AutoPilot recipes",price:27999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-21",name:"IFB Premium 34L 2025",description:"Large family steam assist",price:29999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-22",name:"LG InstaView 32L 2026",description:"Knock to see inside",price:32999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-23",name:"Samsung Neo Convection 35L",description:"Next-gen AI sensor cooking",price:34999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-24",name:"Bosch Built-in 38L 2025",description:"Built-in 4D hot air",price:36999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-25",name:"Miele Built-in 36L 2025",description:"German precision moisture plus",price:38999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-26",name:"Samsung Smart Wall Oven",description:"Wall-mounted smart camera",price:39999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-27",name:"Siemens iQ700 Built-in",description:"Premium activeClean",price:42999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-28",name:"LG Studio Combi 2026",description:"Speed oven microwave + convection",price:44999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-29",name:"Miele Combi Steam 2025",description:"Combination steam convection",price:46999,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  {id:"k-m-30",name:"Bosch Serie 8 Combi 2026",description:"Premium combi Home Connect",price:49999,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&q=80",category:"kitchen",subcategory:"microwave"},
+  // KITCHEN - AIR FRYER (30)
+  {id:"k-af-1",name:"Pigeon Air Fryer 2L 2025",description:"Compact 2L small families",price:1999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-2",name:"Prestige Air Fryer 2.5L",description:"Budget timer control",price:2499,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-3",name:"Havells Prolife 4L 2025",description:"4L rapid air technology",price:3499,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-4",name:"Philips Essential 4.1L",description:"Rapid Air starfish design",price:4499,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-5",name:"Kenstar Aster 4L 2025",description:"Digital 8 preset menus",price:4999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-6",name:"Agaro Galaxy 4.5L 2025",description:"Digital 360° air circulation",price:5499,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-7",name:"Philips Digital 4.1L 2025",description:"Touch UI keep warm",price:5999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-8",name:"Ninja Air Fryer 4L 2025",description:"4-in-1 air fry roast reheat",price:6999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-9",name:"Philips Airfryer 3000 XL",description:"6.2L Rapid Air Plus",price:7999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-10",name:"Cosori Pro 5.8L 2025",description:"Large 12 preset functions",price:8499,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-11",name:"Ninja Air Fryer Max XL",description:"5.5L Max Crisp technology",price:8999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-12",name:"Philips Premium XXL 2025",description:"7.3L fat removal technology",price:9999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-13",name:"Instant Vortex Plus 6L",description:"6-in-1 ClearCook window",price:10999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-14",name:"Ninja Dual Zone 7.6L",description:"Two baskets sync cooking",price:11999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-15",name:"Cosori Dual Blaze 6.4L",description:"Dual heating even cooking",price:12999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-16",name:"Philips Connected XXL 2025",description:"WiFi NutriU app recipes",price:13999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-17",name:"Ninja Foodi FlexDrawer 10.4L",description:"Mega capacity flexible divider",price:14999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-18",name:"Instant Pot Duo Crisp 8L",description:"Pressure cooker + air fryer",price:15999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-19",name:"Ninja Speedi 10-in-1 2025",description:"Rapid cooker air fryer combo",price:16999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-20",name:"Breville Smart Oven Air",description:"Countertop Element iQ",price:17999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-21",name:"Ninja Foodi Smart XL 2025",description:"Smart thermometer 12 functions",price:18999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-22",name:"Philips Airfryer Combi 7000",description:"Largest multicooker functions",price:19999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-23",name:"Ninja Woodfire Outdoor 2025",description:"Outdoor air fryer smoker",price:20999,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-24",name:"Breville Joule Oven Air",description:"Smart autopilot cooking",price:21999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-25",name:"Ninja Double Oven 2025",description:"FlexDoor 2 independent ovens",price:22499,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-26",name:"Cuisinart Air Fryer Oven",description:"Full-size toaster air fry",price:22999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-27",name:"KitchenAid Digital Air Fryer",description:"Premium 13 functions",price:23499,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-28",name:"Ninja Combi All-in-One 2026",description:"12-in-1 multicooker air fry",price:23999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-29",name:"Breville Smart Air Fryer Pro",description:"13 functions slow cook",price:24499,image:"https://images.unsplash.com/photo-1648655455796-87c3c8fa2ab3?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  {id:"k-af-30",name:"Philips Airfryer 9000 XXL",description:"Connected premium auto-sensing",price:24999,image:"https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&q=80",category:"kitchen",subcategory:"air-fryer"},
+  // BOOKS - STORY (30)
+  {id:"b-s-1",name:"The Alchemist (2025 Edition)",description:"Paulo Coelho's timeless tale",price:99,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-2",name:"Atomic Habits (2025 Reprint)",description:"James Clear building good habits",price:149,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-3",name:"The Kite Runner (Anniversary)",description:"Khaled Hosseini friendship story",price:199,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-4",name:"A Thousand Splendid Suns",description:"Two Afghan women's resilience",price:249,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-5",name:"The Great Gatsby (Illustrated)",description:"Fitzgerald's Jazz Age classic",price:299,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-6",name:"Tomorrow, and Tomorrow 2025",description:"Zevin's love and creativity",price:349,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-7",name:"Lessons in Chemistry 2025",description:"Bonnie Garmus witty feminist novel",price:399,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-8",name:"Intermezzo by Sally Rooney",description:"Rooney's brotherly bonds",price:449,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-9",name:"All the Light We Cannot See",description:"Anthony Doerr WWII masterpiece",price:499,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-10",name:"The Midnight Library 2025",description:"Matt Haig parallel lives",price:549,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-11",name:"Where the Crawdads Sing",description:"Delia Owens marsh mystery",price:599,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-12",name:"Normal People (Collector's)",description:"Sally Rooney intimate love story",price:649,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-13",name:"The Seven Husbands 2025",description:"Taylor Jenkins Reid Hollywood saga",price:699,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-14",name:"Circe by Madeline Miller",description:"Mythological retelling witch goddess",price:749,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-15",name:"The Song of Achilles 2025",description:"Miller's epic love of Achilles",price:799,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-16",name:"Klara and the Sun 2025",description:"Kazuo Ishiguro AI companion",price:899,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-17",name:"Demon Copperhead 2025",description:"Barbara Kingsolver Pulitzer winner",price:999,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-18",name:"The Covenant of Water 2025",description:"Verghese sweeping family saga",price:1099,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-19",name:"James by Percival Everett",description:"Reimagining of Huck Finn's Jim",price:1199,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-20",name:"North Woods 2025",description:"Daniel Mason centuries-spanning",price:1299,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-21",name:"The Women by Kristin Hannah",description:"Vietnam War through nurse's eyes",price:1349,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-22",name:"Holly by Stephen King 2025",description:"Holly Gibney most personal case",price:1499,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-23",name:"Fourth Wing 2025 Edition",description:"Rebecca Yarros dragon rider fantasy",price:1599,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-24",name:"Iron Flame 2025 Edition",description:"Sequel Fourth Wing revelations",price:1699,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-25",name:"The God of the Woods 2025",description:"Liz Moore gripping mystery",price:1799,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-26",name:"Onyx Storm 2025",description:"Third Empyrean series",price:1899,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-27",name:"Intermezzo Hardcover 2025",description:"Premium hardcover with extras",price:1999,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-28",name:"Creation Lake 2025",description:"Rachel Kushner spy novel",price:2099,image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-29",name:"The Great Alone (Special Ed.)",description:"Kristin Hannah Alaska survival",price:2299,image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80",category:"books",subcategory:"story"},
+  {id:"b-s-30",name:"Collector's Box Set 2025",description:"5-book bestseller premium box",price:2499,image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80",category:"books",subcategory:"story"},
+  // BOOKS - THRILLER (30)
+  {id:"b-t-1",name:"The Silent Patient (Reprint)",description:"Michaelides twisted psychological thriller",price:99,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-2",name:"Gone Girl (2025 Edition)",description:"Gillian Flynn masterpiece suspense",price:149,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-3",name:"The Girl on the Train",description:"Paula Hawkins commuter mystery",price:199,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-4",name:"The Woman in the Window",description:"A.J. Finn agoraphobic thriller",price:249,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-5",name:"The Da Vinci Code (Anniversary)",description:"Dan Brown art-mystery thriller",price:299,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-6",name:"Behind Closed Doors 2025",description:"B.A. Paris domestic thriller",price:349,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-7",name:"The Maid 2025",description:"Nita Prose charming whodunit",price:399,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-8",name:"Dark Matter (2025 Reprint)",description:"Blake Crouch mind-bending sci-fi",price:449,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-9",name:"Verity by Colleen Hoover",description:"Bone-chilling literary thriller",price:499,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-10",name:"The Housemaid 2025",description:"Freida McFadden viral thriller",price:549,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-11",name:"None of This Is True 2025",description:"Lisa Jewell podcaster thriller",price:599,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-12",name:"The Locked Door 2025",description:"McFadden surgeon with secret",price:649,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-13",name:"Never Lie 2025",description:"McFadden abandoned house mystery",price:699,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-14",name:"Recursion 2025 Edition",description:"Blake Crouch memory-altering",price:749,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-15",name:"The Push 2025",description:"Ashley Audrain motherhood thriller",price:799,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-16",name:"You Love Me (You #3) 2025",description:"Caroline Kepnes stalker series",price:899,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-17",name:"The Last Thing He Told Me",description:"Laura Dave husband's secret",price:999,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-18",name:"The Hunting Party 2025",description:"Lucy Foley snowbound murder",price:1099,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-19",name:"Run Rose Run 2025",description:"Dolly Parton & James Patterson",price:1199,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-20",name:"Thriller Box Set Vol 1 2025",description:"3-book bestselling collection",price:1299,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-21",name:"The Couple Next Door 2025",description:"Shari Lapena neighbors secrets",price:1399,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-22",name:"In a Dark, Dark Wood 2025",description:"Ruth Ware hen party gone wrong",price:1499,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-23",name:"The Guest List 2025",description:"Lucy Foley island wedding",price:1599,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-24",name:"The Housemaid's Secret 2025",description:"Sequel more twists",price:1699,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-25",name:"Upgrade by Blake Crouch",description:"Genetic modification sci-fi",price:1799,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-26",name:"Thriller Box Set Vol 2 2025",description:"5-book premium collection",price:1899,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-27",name:"The Paris Apartment 2025",description:"Lucy Foley Parisian mystery",price:1999,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-28",name:"Signed First Edition Thriller",description:"Autographed first edition",price:2099,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-29",name:"Ultimate Thriller Collection",description:"8-book mega collection",price:2299,image:"https://images.unsplash.com/photo-1587876931567-564c7147b37c?w=400&q=80",category:"books",subcategory:"thriller"},
+  {id:"b-t-30",name:"Leather-Bound Thriller Classics",description:"Premium leather-bound set",price:2499,image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&q=80",category:"books",subcategory:"thriller"},
+  // BOOKS - BIOPIC (30)
+  {id:"b-b-1",name:"Wings of Fire (2025 Edition)",description:"APJ Abdul Kalam autobiography",price:99,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-2",name:"Becoming by Michelle Obama",description:"Former First Lady memoir",price:149,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-3",name:"Steve Jobs by Walter Isaacson",description:"Definitive Apple founder biography",price:199,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-4",name:"Long Walk to Freedom",description:"Nelson Mandela autobiography",price:249,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-5",name:"Elon Musk by Walter Isaacson",description:"World's richest man biography",price:349,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-6",name:"Born a Crime by Trevor Noah",description:"Growing up apartheid South Africa",price:399,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-7",name:"The Diary of a Young Girl",description:"Anne Frank wartime diary",price:449,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-8",name:"Shoe Dog by Phil Knight",description:"Nike founder memoir",price:499,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-9",name:"Educated by Tara Westover",description:"Survivalist childhood to Cambridge PhD",price:549,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-10",name:"I Am Malala 2025",description:"Malala fight for education",price:599,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-11",name:"Greenlights McConaughey",description:"Oscar-winner unconventional memoir",price:649,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-12",name:"The Light We Carry 2025",description:"Michelle Obama bold living",price:699,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-13",name:"Open by Andre Agassi",description:"Tennis legend autobiography",price:799,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-14",name:"Spare by Prince Harry 2025",description:"Duke of Sussex memoir",price:899,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-15",name:"A Promised Land by Obama",description:"Barack Obama presidential memoir",price:999,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-16",name:"Sam Walton: Made in America",description:"Walmart founder philosophy",price:1099,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-17",name:"Leonardo da Vinci by Isaacson",description:"Comprehensive genius biography",price:1199,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-18",name:"Einstein by Walter Isaacson",description:"Life and mind of Einstein",price:1299,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-19",name:"Autobiography of a Yogi 2025",description:"Yogananda spiritual classic",price:1399,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-20",name:"The Hard Thing About Hard Things",description:"Ben Horowitz startup survival",price:1499,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-21",name:"Biopic Box Set Vol 1 2025",description:"3-book biography collection",price:1599,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-22",name:"Gandhi: An Autobiography 2025",description:"Experiments with Truth special ed",price:1699,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-23",name:"Alexander Hamilton by Chernow",description:"Biography behind the musical",price:1799,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-24",name:"Benjamin Franklin by Isaacson",description:"Founding father's life story",price:1899,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-25",name:"Biopic Box Set Vol 2 2025",description:"5-book premium biography",price:1999,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-26",name:"Churchill by Andrew Roberts",description:"Definitive Winston Churchill",price:2099,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-27",name:"Titan: Rockefeller Biography",description:"Ron Chernow epic business bio",price:2199,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-28",name:"Signed Celebrity Memoir 2025",description:"Autographed limited edition",price:2299,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-29",name:"Leather-Bound Biopic Classics",description:"Premium leather edition set",price:2399,image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",category:"books",subcategory:"biopic"},
+  {id:"b-b-30",name:"Ultimate Biography Collection",description:"10-book mega collection",price:2499,image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",category:"books",subcategory:"biopic"},
+  // HOME APPLIANCES - REFRIGERATOR (30)
+  {id:"h-r-1",name:"Haier 165L Direct Cool 2025",description:"Single door small families",price:10999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-2",name:"Samsung 192L Direct Cool",description:"Digital inverter stabilizer-free",price:12999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-3",name:"LG 190L Direct Cool 2025",description:"Smart Connect solar smart",price:13999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-4",name:"Whirlpool 215L Direct Cool",description:"IntelliSense Inverter microblock",price:14999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-5",name:"Samsung 253L Double Door",description:"Frost free convertible 5-in-1",price:19999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-6",name:"LG 260L Double Door 2025",description:"Smart Diagnosis door cooling+",price:22999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-7",name:"Whirlpool 265L Double Door",description:"Adaptive Intelligence 6th sense",price:24999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-8",name:"Samsung 301L Convertible",description:"5-in-1 twin cooling",price:29999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-9",name:"LG 340L Double Door 2025",description:"LinearCooling DoorCooling+",price:32999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-10",name:"Samsung 386L Convertible 5in1",description:"SpaceMax All-Around Cooling",price:39999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-11",name:"LG 408L Double Door 2025",description:"Smart ThinQ WiFi enabled",price:44999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-12",name:"Whirlpool 440L Frost Free",description:"6th Sense IntelliFresh",price:49999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-13",name:"Samsung 580L Side-by-Side",description:"SpaceMax All-Around Cooling",price:59999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-14",name:"LG 594L Side-by-Side 2025",description:"Door-in-Door InstaView",price:69999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-15",name:"Samsung Bespoke 4-Door",description:"Customizable panel family hub",price:79999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-16",name:"LG InstaView Door-in-Door",description:"Knock twice see inside",price:89999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-17",name:"Samsung Family Hub 2025",description:"32\" touchscreen smart fridge",price:99999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-18",name:"Bosch Serie 6 French Door",description:"German engineering VitaFresh",price:109999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-19",name:"LG Signature InstaView 2025",description:"Auto-open door with voice",price:119999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-20",name:"Samsung Bespoke AI Family Hub",description:"AI Vision Inside camera",price:139999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-21",name:"Bosch Serie 8 French Door",description:"Home Connect PerfectFresh",price:149999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-22",name:"Miele KFN 4898 2025",description:"German precision PerfectFresh Pro",price:159999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-23",name:"Samsung Bespoke 4-Door Flex",description:"Beverage Center FlexZone",price:174999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-24",name:"Miele Built-in 2025",description:"Fully integrated PerfectCool",price:189999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-25",name:"LG Signature Wine Cellar",description:"InstaView wine + fridge",price:199999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-26",name:"Siemens iQ700 Built-in",description:"hyperFresh Premium HomeConnect",price:209999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-27",name:"Samsung Bespoke AI Hub 2026",description:"Next-gen AI powered fridge",price:219999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-28",name:"Liebherr Monolith 2025",description:"Full-size column refrigerator",price:229999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-29",name:"Gaggenau Vario Cooling 2025",description:"Modular bespoke integration",price:239999,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  {id:"h-r-30",name:"Sub-Zero Pro 48\" 2026",description:"Professional-grade 48\" built-in",price:249999,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80",category:"home-appliances",subcategory:"refrigerator"},
+  // HOME APPLIANCES - WASHING MACHINE (30)
+  {id:"h-w-1",name:"Samsung 6.5kg Semi-Auto",description:"Budget semi-automatic air turbo",price:7999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-2",name:"LG 7kg Semi-Auto 2025",description:"Wind Jet Dry collar scrubber",price:9499,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-3",name:"Whirlpool 7.5kg Semi-Auto",description:"1400 RPM turbo scrub",price:10999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-4",name:"Samsung 6.5kg Top Load",description:"Digital inverter wobble tech",price:13999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-5",name:"LG 7kg Top Load 2025",description:"Smart Inverter TurboDrum",price:15999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-6",name:"Whirlpool 7.5kg Top Load",description:"ZPF low water pressure",price:17999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-7",name:"Samsung 8kg Top Load 2025",description:"EcoBubble digital inverter",price:19999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-8",name:"IFB 6.5kg Front Load 2025",description:"Entry front 2D wash system",price:22999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-9",name:"Samsung 7kg Front Load",description:"Hygiene Steam digital inverter",price:24999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-10",name:"LG 7kg Front Load 2025",description:"6 Motion Direct Drive steam",price:27999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-11",name:"Bosch 7kg Front Load 2025",description:"ActiveWater Plus VarioDrum",price:29999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-12",name:"IFB 8kg Front Load 2025",description:"Aqua Energie cradle wash",price:32999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-13",name:"Samsung 8kg AI Ecobubble",description:"AI Wash SmartThings",price:36999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-14",name:"LG 8kg AI DD Front Load",description:"AI Direct Drive TurboWash360",price:39999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-15",name:"Bosch 8kg Serie 6 2025",description:"EcoSilence SpeedPerfect",price:42999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-16",name:"Samsung 9kg Washer-Dryer",description:"2-in-1 Air Wash Hygiene",price:49999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-17",name:"LG 9kg Washer-Dryer 2025",description:"ThinQ WiFi allergy care",price:54999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-18",name:"Bosch 9kg Washer-Dryer",description:"AutoDry Iron Assist steam",price:59999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-19",name:"Samsung Bespoke AI 10kg",description:"AI Ecobubble Bespoke design",price:64999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-20",name:"LG WashTower 2025",description:"All-in-one stacked washer dryer",price:74999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-21",name:"Samsung FlexWash 2025",description:"Dual washer top + front",price:84999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-22",name:"Bosch Serie 8 10kg 2025",description:"i-DOS Home Connect",price:89999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-23",name:"LG Signature WashTower",description:"Premium all-in-one AI DD",price:99999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-24",name:"Samsung Bespoke AI Combo",description:"All-in-one AI hub 2026",price:109999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-25",name:"Miele W1 Front Load 2025",description:"German engineering TwinDos",price:114999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-26",name:"Miele Washer-Dryer Set",description:"Matched pair SteamCare",price:119999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-27",name:"Siemens iQ700 10kg 2025",description:"sensoFresh Home Connect",price:129999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-28",name:"Miele W1 Premium 2026",description:"PowerWash SingleWash",price:134999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-29",name:"Speed Queen TR7 2025",description:"Commercial-grade residential",price:139999,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  {id:"h-w-30",name:"Miele Marathon Premium 2026",description:"20-year lifespan premium",price:149999,image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&q=80",category:"home-appliances",subcategory:"washing-machine"},
+  // HOME APPLIANCES - AIR CONDITIONER (30)
+  {id:"h-ac-1",name:"Voltas 1T 3-Star 2025",description:"Budget window AC copper condenser",price:19999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-2",name:"Blue Star 1T 3-Star 2025",description:"Window AC turbo cool",price:22999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-3",name:"Lloyd 1T 3-Star Split",description:"Budget split PM 2.5 filter",price:24999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-4",name:"Voltas 1.5T 3-Star Split",description:"Copper condenser self-clean",price:27999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-5",name:"Samsung 1T 3-Star Inverter",description:"Digital inverter Wind-Free",price:29999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-6",name:"LG 1T 5-Star Inverter 2025",description:"Dual Inverter ocean black",price:32999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-7",name:"Daikin 1T 5-Star Inverter",description:"Coanda airflow power chill",price:34999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-8",name:"Samsung 1.5T 5-Star Inverter",description:"Wind-Free 2.0 WiFi",price:39999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-9",name:"LG 1.5T 5-Star AI Inverter",description:"AI ThinQ energy manager",price:42999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-10",name:"Daikin 1.5T 5-Star Inverter",description:"Triple display dew clean",price:44999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-11",name:"Blue Star 1.5T IC518 2025",description:"Inverter Precision Cooling",price:47999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-12",name:"Carrier Flexicool 2T 2025",description:"Convertible 6-in-1 cooling",price:49999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-13",name:"Samsung Wind-Free 2T 2025",description:"21,000 micro holes gentle",price:54999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-14",name:"LG 2T Dual Inverter 2025",description:"AI convertible 6-in-1",price:59999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-15",name:"Daikin 2T FTKF Series 2025",description:"Premium 2-ton triple display",price:64999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-16",name:"Hitachi 2T Kashikoi 2025",description:"Frost wash iSense 3D airflow",price:69999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-17",name:"Samsung Bespoke WindFree",description:"Bespoke AI auto cooling",price:74999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-18",name:"Daikin JTKM 2T Premium",description:"Flash Streamer 3D airflow",price:79999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-19",name:"LG Artcool 2T 2025",description:"Mirror finish 4-way swing",price:84999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-20",name:"Mitsubishi Heavy Duty 2T",description:"Japanese engineering Jet Air",price:89999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-21",name:"Daikin Cassette 2T 2025",description:"Ceiling cassette commercial",price:99999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-22",name:"Samsung 360 Cassette 2025",description:"360° bladeless cassette",price:109999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-23",name:"Daikin VRV IV-S 2025",description:"Multi-split large homes",price:119999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-24",name:"Mitsubishi Electric Multi",description:"Multi-zone inverter system",price:129999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-25",name:"LG Multi-Split 3-Zone",description:"3-zone ThinQ WiFi",price:139999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-26",name:"Daikin VRV Home 4-Zone",description:"4-zone variable refrigerant",price:149999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-27",name:"Samsung DVM S2 2025",description:"Commercial multi-zone system",price:164999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-28",name:"Mitsubishi City Multi 2025",description:"Advanced VRF premium",price:179999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-29",name:"Daikin Sky Air Alpha 2026",description:"Premium commercial split",price:189999,image:"https://images.unsplash.com/photo-1631545806609-35cda8b11bae?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  {id:"h-ac-30",name:"Daikin VRV A+ 2026",description:"Ultimate whole-home climate",price:199999,image:"https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80",category:"home-appliances",subcategory:"air-conditioner"},
+  // FOOTWEAR - MEN (30)
+  {id:"f-m-1",name:"Sparx Canvas Slip-On 2025",description:"Casual canvas daily wear",price:399,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-2",name:"Bata Sandals 2025",description:"Comfortable everyday grip sole",price:599,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-3",name:"Campus Sports Shoes 2025",description:"Lightweight running mesh upper",price:899,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-4",name:"Relaxo Flip Flops 2025",description:"Ultra-soft flip flops beach",price:999,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-5",name:"Red Tape Sneakers 2025",description:"Casual sneakers cushioned insole",price:1299,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-6",name:"Woodland Outdoor Shoes",description:"Rugged ProPlanet sole",price:1999,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-7",name:"Puma Flex Runner 2025",description:"Flexible SoftFoam+ running",price:2499,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-8",name:"Bata Formal Derby 2025",description:"Classic leather derby office",price:2999,image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-9",name:"Adidas Cloudfoam 2025",description:"Comfort Cloudfoam midsole",price:3499,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-10",name:"Skechers Go Walk 7 2025",description:"Ultra-light Arch Fit walking",price:3999,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-11",name:"Nike Revolution 7 2025",description:"Road running soft foam",price:4499,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-12",name:"Puma RS-X 2025",description:"Retro-inspired chunky sneaker",price:4999,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-13",name:"Adidas Ultraboost Light 2025",description:"Light Boost energy return",price:5999,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-14",name:"Clarks Formal Oxford 2025",description:"Premium leather Ortholite",price:6999,image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-15",name:"Nike Air Max 90 2025",description:"Iconic visible Air unit",price:7999,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-16",name:"New Balance 574 2025",description:"Classic heritage ENCAP",price:8999,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-17",name:"ASICS Gel-Kayano 31 2025",description:"Premium stability running",price:9999,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-18",name:"Nike Air Force 1 '07 2025",description:"Classic white Air cushioning",price:10999,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-19",name:"Adidas NMD_R1 2025",description:"Urban lifestyle Boost cushion",price:11999,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-20",name:"Timberland 6-Inch Boot",description:"Iconic waterproof leather boot",price:12999,image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-21",name:"Nike Dunk Low Retro 2025",description:"Retro basketball new colorways",price:13999,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-22",name:"New Balance 990v6 2025",description:"Made in USA premium running",price:14999,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-23",name:"Nike Air Jordan 1 Mid 2025",description:"Iconic basketball premium leather",price:15999,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-24",name:"Adidas Yeezy Boost 350 V3",description:"Kanye-designed lifestyle sneaker",price:17999,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-25",name:"Nike Air Jordan 4 Retro",description:"Retro AJ4 premium materials",price:18999,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-26",name:"Salomon XT-6 2025",description:"Trail-to-street technical shoe",price:19999,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-27",name:"Dr. Martens 1460 2025",description:"Classic 8-eye smooth leather",price:20999,image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-28",name:"Nike Air Max 1 '86 2025",description:"OG colorway premium suede",price:21999,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-29",name:"Cole Haan GrandPro 2025",description:"Luxury leather Grand.OS",price:22999,image:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80",category:"footwear",subcategory:"men"},
+  {id:"f-m-30",name:"Nike Air Jordan 1 High OG",description:"Premium OG collector colorway",price:24999,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80",category:"footwear",subcategory:"men"},
+  // FOOTWEAR - WOMEN (30)
+  {id:"f-w-1",name:"Bata Chappal 2025",description:"Everyday comfortable flat",price:349,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-2",name:"Sparx Slides 2025",description:"Casual cushioned footbed",price:499,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-3",name:"Campus Running Shoes 2025",description:"Lightweight women's running",price:799,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-4",name:"Metro Bellies 2025",description:"Elegant bellies office casual",price:999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-5",name:"Bata Ballerinas 2025",description:"Classic ballerina flats",price:1299,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-6",name:"Puma Softride 2025",description:"SoftRide all-day comfort",price:1999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-7",name:"Skechers D'Lites 2025",description:"Chunky retro memory foam",price:2499,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-8",name:"Adidas Cloudfoam Pure 2025",description:"Comfortable lifestyle sneaker",price:2999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-9",name:"Clarks Wedge Sandal 2025",description:"Cushion Soft wedge dressy",price:3499,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-10",name:"Nike Air Max SC 2025",description:"Classic Air Max pastel tones",price:3999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-11",name:"Skechers Arch Fit 2025",description:"Podiatrist-certified arch support",price:4999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-12",name:"Puma Cali Star 2025",description:"Platform sneaker leather",price:5499,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-13",name:"Adidas Ultraboost 2025",description:"Premium running Boost tech",price:5999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-14",name:"Nike Air Force 1 Low 2025",description:"Women's classic white/pink",price:6999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-15",name:"Steve Madden Block Heels",description:"Trendy block heel sandals",price:7499,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-16",name:"New Balance 327 2025",description:"Retro-inspired casual sneaker",price:7999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-17",name:"Nike Dunk Low 2025",description:"Women's exclusive colorway",price:8999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-18",name:"ASICS Gel-Nimbus 26 2025",description:"Plush long-distance running",price:9999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-19",name:"Birkenstock Arizona 2025",description:"Iconic two-strap cork footbed",price:10999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-20",name:"Nike Air Jordan 1 Low 2025",description:"Women's exclusive colors",price:11999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-21",name:"UGG Mini Platform 2025",description:"Cozy sheepskin mini boots",price:12999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-22",name:"Aldo Stiletto Heels 2025",description:"Elegant stiletto pumps formal",price:13999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-23",name:"Dr. Martens Jadon 2025",description:"Platform 8-eye boot leather",price:14999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-24",name:"Nike Air Max 97 2025",description:"Full-length Air reflective",price:15999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-25",name:"Cole Haan Grand Ambition",description:"Luxury pumps Grand.OS",price:16499,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-26",name:"Stuart Weitzman Nudist 2025",description:"Minimalist high-heel suede",price:16999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-27",name:"Tory Burch Ballet Flat",description:"Iconic Minnie leather flat",price:17999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-28",name:"Jimmy Choo Bing Mule 2025",description:"Crystal-strap pointed mule",price:18499,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-29",name:"Golden Goose Superstar",description:"Signature distressed luxury sneaker",price:18999,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",category:"footwear",subcategory:"women"},
+  {id:"f-w-30",name:"Christian Louboutin So Kate",description:"Iconic red-sole stiletto pump",price:19999,image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80",category:"footwear",subcategory:"women"},
+  // FOOTWEAR - KIDS (30)
+  {id:"f-k-1",name:"Sparx Kids Sandals 2025",description:"Velcro anti-skid sole",price:299,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-2",name:"Bata School Shoes 2025",description:"Durable black Velcro",price:449,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-3",name:"Campus Kids Sneakers 2025",description:"Lightweight cartoon design",price:599,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-4",name:"Crocs Kids Classic 2025",description:"Iconic clog fun colors Jibbitz",price:799,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-5",name:"Relaxo Kids Flip Flops",description:"Soft flip flops printed straps",price:399,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-6",name:"Khadim's School Shoes 2025",description:"Formal school lace-up",price:899,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-7",name:"Skechers Kids Flex-Glow",description:"Light-up sneakers memory foam",price:1299,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-8",name:"Puma Kids Flyer Runner",description:"Soft foam running shoe",price:1499,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-9",name:"Adidas Kids Tensaur 2025",description:"Court-style hook-and-loop",price:1799,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-10",name:"Nike Kids Star Runner 4",description:"Easy on/off rubber outsole",price:1999,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-11",name:"Crocs Kids LiteRide 2025",description:"Next-gen comfort active kids",price:2299,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-12",name:"Skechers Kids Slip-ins",description:"Hands-free Heel Pillow",price:2499,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-13",name:"Nike Kids Revolution 7",description:"Cushioned young athletes",price:2799,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-14",name:"Adidas Kids Superstar 2025",description:"Mini classic shell-toe",price:2999,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-15",name:"New Balance Kids 574 2025",description:"Iconic retro kids sizes",price:3299,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-16",name:"Puma Kids Suede 2025",description:"Classic suede sneaker kids",price:3499,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-17",name:"Nike Kids Air Max 90 2025",description:"Visible Air kid-friendly",price:3999,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-18",name:"Adidas Kids Ultraboost 2025",description:"Responsive Boost young runners",price:4299,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-19",name:"Nike Kids Dunk Low 2025",description:"Retro dunk exclusive colors",price:4499,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-20",name:"UGG Kids Classic Mini 2025",description:"Cozy sheepskin boots kids",price:4999,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-21",name:"Nike Kids Jordan 1 Mid 2025",description:"Kids Jordan fun colorways",price:5299,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-22",name:"Timberland Kids 6-Inch",description:"Mini classic wheat boot",price:5499,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-23",name:"ASICS Kids GT-1000 2025",description:"Stability running growing feet",price:5999,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-24",name:"Nike Kids Air Force 1 2025",description:"Classic AF1 toddler to youth",price:6299,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-25",name:"Adidas Kids Yeezy Slide",description:"Comfy Yeezy slides kids",price:6499,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-26",name:"Dr. Martens Kids 1460",description:"Classic 8-eye boot kids",price:6799,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-27",name:"Nike Kids Jordan 4 Retro",description:"Premium AJ4 exclusive color",price:6999,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-28",name:"New Balance Kids 990v6",description:"Premium USA-made kids",price:7299,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-29",name:"Nike Kids Jordan 1 High OG",description:"OG high-top little collectors",price:7499,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80",category:"footwear",subcategory:"kids"},
+  {id:"f-k-30",name:"Adidas Kids Yeezy 350 V3",description:"Mini Yeezy exclusive colorway",price:7999,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80",category:"footwear",subcategory:"kids"}
+];
+
+// ===== STATE =====
+let cart = JSON.parse(localStorage.getItem('vm_cart')||'[]');
+let currentPage = 'home';
+let pageParams = {};
+const chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+
+function saveCart(){localStorage.setItem('vm_cart',JSON.stringify(cart));updateBadge()}
+function updateBadge(){const b=document.getElementById('cart-badge');const t=cart.reduce((s,i)=>s+i.qty,0);if(t>0){b.style.display='flex';b.textContent=t}else{b.style.display='none'}}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const ex=cart.find(x=>x.id===id);if(ex)ex.qty++;else cart.push({...p,qty:1});saveCart();showToast(p.name+' added to cart')}
+function showToast(msg){const t=document.createElement('div');t.className='toast gold-gradient';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
+function fmt(n){return '₹'+n.toLocaleString('en-IN')}
+
+function navigate(page,params={}){currentPage=page;pageParams=params;render()}
+
+function render(){
+  const app=document.getElementById('app');
+  switch(currentPage){
+    case 'home':app.innerHTML=renderHome();break;
+    case 'categories':app.innerHTML=renderCategories();break;
+    case 'subcategories':app.innerHTML=renderSubcategories();break;
+    case 'products':app.innerHTML=renderProducts();break;
+    case 'cart':app.innerHTML=renderCart();break;
+    default:app.innerHTML='<div style="min-height:60vh;display:flex;align-items:center;justify-content:center"><p style="color:var(--muted)">Page not found</p></div>';
+  }
+  window.scrollTo(0,0);updateBadge();
+}
+
+function renderHome(){
+  return `
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="sparkle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+      <h1 class="gold-text">E-COMMERCE</h1>
+      <p>The place where you don't get premium — but you will get valued products</p>
+      <button class="cta-btn gold-gradient" onclick="navigate('categories')">Shop Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title gold-text">Our Collections</h2>
+    <p class="section-sub">Quality products for every budget</p>
+    <div class="grid grid-3">
+      ${categories.map(c=>`<div class="cat-card" onclick="navigate('subcategories',{slug:'${c.slug}'})"><img src="${c.image}" alt="${c.name}" loading="lazy"/><div class="overlay"></div><div class="card-info"><h2>${c.name}</h2><p>${c.subcategories.length} subcategories →</p></div></div>`).join('')}
+    </div>
+  </section>
+  <div class="footer"><p>© 2025 E-COMMERCE. All rights reserved. Quality products for every budget.</p></div>`;
+}
+
+function renderCategories(){
+  return `<section class="section">
+    <h1 class="section-title gold-text">All Categories</h1>
+    <p class="section-sub">Browse our premium collections</p>
+    <div class="grid grid-3">
+      ${categories.map(c=>`<div class="cat-card" onclick="navigate('subcategories',{slug:'${c.slug}'})"><img src="${c.image}" alt="${c.name}" loading="lazy"/><div class="overlay"></div><div class="card-info"><h2>${c.name}</h2><p>${c.subcategories.length} subcategories →</p></div></div>`).join('')}
+    </div>
+  </section>
+  <div class="footer"><p>© 2025 E-COMMERCE. All rights reserved.</p></div>`;
+}
+
+function renderSubcategories(){
+  const cat=categories.find(c=>c.slug===pageParams.slug);
+  if(!cat)return '<div style="min-height:60vh;display:flex;align-items:center;justify-content:center"><p style="color:var(--muted)">Category not found.</p></div>';
+  return `<section class="section">
+    <div class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a>${chevron}<a href="#" onclick="navigate('categories');return false">Categories</a>${chevron}<span class="active">${cat.name}</span></div>
+    <h1 class="section-title gold-text" style="text-align:left">${cat.name}</h1>
+    <p class="section-sub" style="text-align:left;margin-bottom:32px">Choose a subcategory to explore</p>
+    <div class="grid grid-4">
+      ${cat.subcategories.map(s=>`<div class="cat-card" style="aspect-ratio:1" onclick="navigate('products',{cat:'${cat.slug}',sub:'${s.slug}'})"><img src="${s.image}" alt="${s.name}" loading="lazy"/><div class="overlay"></div><div class="card-info"><h3>${s.name}</h3></div></div>`).join('')}
+    </div>
+  </section>
+  <div class="footer"><p>© 2025 E-COMMERCE. All rights reserved.</p></div>`;
+}
+
+function renderProducts(){
+  const cat=categories.find(c=>c.slug===pageParams.cat);
+  const sub=cat?.subcategories.find(s=>s.slug===pageParams.sub);
+  const items=products.filter(p=>p.category===pageParams.cat&&p.subcategory===pageParams.sub);
+  if(!cat||!sub)return '<div style="min-height:60vh;display:flex;align-items:center;justify-content:center"><p style="color:var(--muted)">Products not found.</p></div>';
+  return `<section class="section">
+    <div class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a>${chevron}<a href="#" onclick="navigate('categories');return false">Categories</a>${chevron}<a href="#" onclick="navigate('subcategories',{slug:'${cat.slug}'});return false">${cat.name}</a>${chevron}<span class="active">${sub.name}</span></div>
+    <h1 class="section-title gold-text" style="text-align:left">${sub.name}</h1>
+    <p class="section-sub" style="text-align:left;margin-bottom:32px">${items.length} products available</p>
+    <div class="grid grid-4">
+      ${items.map(p=>`<div class="prod-card"><div class="img-wrap"><img src="${p.image}" alt="${p.name}" loading="lazy"/></div><div class="info"><h3>${p.name}</h3><p class="desc">${p.description}</p><div class="price-row"><span class="price gold-text">${fmt(p.price)}</span><button class="add-btn gold-gradient" onclick="addToCart('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add</button></div></div></div>`).join('')}
+    </div>
+  </section>
+  <div class="footer"><p>© 2025 E-COMMERCE. All rights reserved.</p></div>`;
+}
+
+function renderCart(){
+  if(cart.length===0)return `<section class="section"><div class="empty-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><h1 class="gold-text">Your cart is empty</h1><p style="color:var(--muted)">Start shopping to add items</p><button class="cta-btn gold-gradient" onclick="navigate('categories')">Browse Categories</button></div></section>`;
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  return `<section class="section">
+    <h1 class="section-title gold-text" style="text-align:left">Shopping Cart</h1>
+    <p class="section-sub" style="text-align:left;margin-bottom:32px">${cart.reduce((s,i)=>s+i.qty,0)} items in your cart</p>
+    ${cart.map(i=>`<div class="cart-item"><img src="${i.image}" alt="${i.name}"/><div class="item-info"><h3>${i.name}</h3><p>${fmt(i.price)}</p></div><div class="qty-controls"><button class="qty-btn" onclick="changeQty('${i.id}',-1)">−</button><span class="qty-val">${i.qty}</span><button class="qty-btn" onclick="changeQty('${i.id}',1)">+</button></div><div class="item-total gold-text">${fmt(i.price*i.qty)}</div><button class="buy-now-btn gold-gradient" onclick="openCheckoutFor('${i.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Buy Now</button><button class="remove-btn" onclick="removeItem('${i.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>`).join('')}
+    <div class="cart-summary"><div class="total-row"><span>Total</span><span class="gold-text">${fmt(total)}</span></div><div class="cart-actions"><button class="clear-btn" onclick="cart=[];saveCart();render()">Clear Cart</button><button class="shop-btn gold-gradient" onclick="navigate('categories')">Continue Shopping</button><button class="shop-btn gold-gradient" style="flex:2;font-size:1rem" onclick="openCheckout()">&#128722; Proceed to Checkout</button></div></div>
+  </section>
+  <div class="footer"><p>© 2025 E-COMMERCE. All rights reserved.</p></div>`;
+}
+
+function changeQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<1)cart=cart.filter(x=>x.id!==id);saveCart();render()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart();render()}
+
+// ===== CHECKOUT LOGIC =====
+let currentPayMethod = 'upi';
+let currentCheckoutStep = 1;
+
+function openCheckout(){
+  if(cart.length===0){showToast('Your cart is empty!');return;}
+  document.getElementById('checkout-overlay').style.display='flex';
+  document.body.style.overflow='hidden';
+  resetCheckout();
+}
+
+// Buy Now for a single item — temporarily uses only that item for checkout
+let checkoutCartOverride = null;
+function openCheckoutFor(id){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  checkoutCartOverride = [item];
+  document.getElementById('checkout-overlay').style.display='flex';
+  document.body.style.overflow='hidden';
+  resetCheckout();
+}
+
+function closeCheckout(){
+  document.getElementById('checkout-overlay').style.display='none';
+  document.body.style.overflow='';
+  checkoutCartOverride = null;
+}
+
+function closeCheckoutOnOverlay(e){
+  if(e.target===document.getElementById('checkout-overlay'))closeCheckout();
+}
+
+function resetCheckout(){
+  goStepSilent(1);
+  currentPayMethod='upi';
+  selectPay('upi');
+  ['chk-email','chk-name','chk-phone','chk-address','chk-city','chk-pin','chk-upi','chk-cardno','chk-expiry','chk-cvv','chk-cardname'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['err-email','err-name','err-phone','err-address','err-city','err-pin','err-upi','err-cardno','err-expiry','err-cvv','err-cardname'].forEach(id=>clearErr(id));
+  document.querySelectorAll('.form-input').forEach(el=>el.classList.remove('error'));
+}
+
+function goStepSilent(n){
+  currentCheckoutStep=n;
+  for(let i=1;i<=4;i++){
+    const s=document.getElementById('step-'+i);
+    if(s)s.className='modal-step'+(i===n?' active':'');
+  }
+  updateStepUI(n);
+}
+
+function updateStepUI(n){
+  for(let i=1;i<=3;i++){
+    const dot=document.getElementById('dot-'+i);
+    if(!dot)continue;
+    dot.className='step-dot'+(i<n?' done':i===n?' active':'');
+  }
+  for(let i=1;i<=2;i++){
+    const line=document.getElementById('line-'+i);
+    if(line)line.className='step-line'+(i<n?' done':'');
+  }
+  const titles=['','Delivery Details','Payment Method','Review Order',''];
+  const t=document.getElementById('modal-title');
+  if(t&&titles[n])t.textContent=titles[n];
+}
+
+function goStep(n){
+  if(n===2&&!validateStep1())return;
+  if(n===3&&!validateStep2())return;
+  if(n===3)fillReview();
+  goStepSilent(n);
+  document.getElementById('checkout-modal').scrollTop=0;
+}
+
+function validateStep1(){
+  let ok=true;
+  const email=document.getElementById('chk-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('err-email','chk-email');ok=false;}
+  if(!document.getElementById('chk-name').value.trim()){showErr('err-name','chk-name');ok=false;}
+  const phone=document.getElementById('chk-phone').value.replace(/\D/g,'');
+  if(phone.length<10){showErr('err-phone','chk-phone');ok=false;}
+  if(!document.getElementById('chk-address').value.trim()){showErr('err-address','chk-address');ok=false;}
+  if(!document.getElementById('chk-city').value.trim()){showErr('err-city','chk-city');ok=false;}
+  const pin=document.getElementById('chk-pin').value.replace(/\D/g,'');
+  if(pin.length!==6){showErr('err-pin','chk-pin');ok=false;}
+  return ok;
+}
+
+function validateStep2(){
+  let ok=true;
+  if(currentPayMethod==='upi'){
+    const upi=document.getElementById('chk-upi').value.trim();
+    if(!upi||!upi.includes('@')){showErr('err-upi','chk-upi');ok=false;}
+  }
+  if(currentPayMethod==='card'){
+    const cardno=document.getElementById('chk-cardno').value.replace(/\s/g,'');
+    if(cardno.length<16){showErr('err-cardno','chk-cardno');ok=false;}
+    const exp=document.getElementById('chk-expiry').value.trim();
+    if(!/^\d{2}\/\d{2}$/.test(exp)){showErr('err-expiry','chk-expiry');ok=false;}
+    const cvv=document.getElementById('chk-cvv').value.trim();
+    if(cvv.length<3){showErr('err-cvv','chk-cvv');ok=false;}
+    if(!document.getElementById('chk-cardname').value.trim()){showErr('err-cardname','chk-cardname');ok=false;}
+  }
+  return ok;
+}
+
+function showErr(errId, inputId){
+  const e=document.getElementById(errId);
+  if(e)e.className='error-msg show';
+  const i=document.getElementById(inputId);
+  if(i)i.classList.add('error');
+}
+
+function clearErr(errId){
+  const e=document.getElementById(errId);
+  if(e)e.className='error-msg';
+  // also clear input error border
+  const inputId=errId.replace('err-','chk-');
+  const i=document.getElementById(inputId);
+  if(i)i.classList.remove('error');
+}
+
+function selectPay(method){
+  currentPayMethod=method;
+  ['upi','card','netbanking','cod'].forEach(m=>{
+    const el=document.getElementById('opt-'+m);
+    if(el)el.className='pay-opt'+(m===method?' selected':'');
+    const radio=el?el.querySelector('input'):null;
+    if(radio)radio.checked=(m===method);
+  });
+  document.getElementById('upi-field').className='upi-field'+(method==='upi'?' show':'');
+  document.getElementById('card-fields').className='card-fields'+(method==='card'?' show':'');
+}
+
+function formatCard(el){
+  let v=el.value.replace(/\D/g,'').substring(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function formatExpiry(el){
+  let v=el.value.replace(/\D/g,'').substring(0,4);
+  if(v.length>=3)v=v.substring(0,2)+'/'+v.substring(2);
+  el.value=v;
+}
+
+function fillReview(){
+  const activeCart = checkoutCartOverride || cart;
+  const items=activeCart.map(i=>`<div class="summary-item"><span>${i.name} x${i.qty}</span><span style="font-weight:600;color:var(--fg)">${fmt(i.price*i.qty)}</span></div>`).join('');
+  document.getElementById('review-items').innerHTML=items;
+  const total=activeCart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('review-total').textContent=fmt(total);
+  document.getElementById('rv-name').textContent=document.getElementById('chk-name').value.trim();
+  document.getElementById('rv-email').textContent=document.getElementById('chk-email').value.trim();
+  document.getElementById('rv-phone').textContent=document.getElementById('chk-phone').value.trim();
+  const addr=document.getElementById('chk-address').value.trim()+', '+document.getElementById('chk-city').value.trim()+' - '+document.getElementById('chk-pin').value.trim();
+  document.getElementById('rv-address').textContent=addr;
+  const payLabels={upi:'UPI ('+document.getElementById('chk-upi').value.trim()+')',card:'Credit/Debit Card',netbanking:'Net Banking',cod:'Cash on Delivery'};
+  document.getElementById('rv-payment').textContent=payLabels[currentPayMethod]||currentPayMethod;
+}
+
+function placeOrder(){
+  const btn=document.getElementById('place-btn');
+  btn.textContent='Processing...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    const orderId='EC'+Date.now().toString().slice(-8).toUpperCase();
+    document.getElementById('success-email').textContent=document.getElementById('chk-email').value.trim();
+    document.getElementById('success-orderid').textContent=orderId;
+    document.getElementById('track-id-label').textContent='#'+orderId;
+    // ETA: 4 days from now
+    const eta=new Date();eta.setDate(eta.getDate()+4);
+    const etaStr=eta.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+    document.getElementById('track-eta-date').textContent=etaStr;
+    if(checkoutCartOverride){
+      const boughtId = checkoutCartOverride[0].id;
+      cart = cart.filter(x=>x.id!==boughtId);
+    } else {
+      cart=[];
+    }
+    saveCart();
+    checkoutCartOverride = null;
+    goStepSilent(4);
+    document.getElementById('checkout-modal').scrollTop=0;
+    btn.textContent='Place Order';
+    btn.disabled=false;
+    // start tracking animation
+    startTracking();
+  },1200);
+}
+
+function startTracking(){
+  const steps=[
+    {icon:'&#10003;',label:'Order Placed',desc:'We received your order',time:'Just now',fill:0},
+    {icon:'&#128230;',label:'Confirmed',desc:'Seller confirmed your order',time:'In a few minutes',fill:25},
+    {icon:'&#128230;',label:'Packed',desc:'Item packed & ready to ship',time:'Today',fill:50},
+    {icon:'&#128666;',label:'Shipped',desc:'Out for delivery to your city',time:'In 1-2 days',fill:75},
+    {icon:'&#127968;',label:'Delivered',desc:'Delivered to your address',time:'In 3-4 days',fill:100}
+  ];
+  const tlIcons=['&#10003;','&#128230;','&#128230;','&#128666;','&#127968;'];
+
+  // Animate to step 1 (Confirmed) after a short delay — simulate real tracking
+  let currentTrackStep = 1;
+
+  function renderTimeline(upTo){
+    const tl=document.getElementById('track-timeline');
+    tl.innerHTML=steps.slice(0,upTo+1).map((s,i)=>{
+      const state = i < upTo ? 'done' : i === upTo ? 'active' : 'pending';
+      return `<div class="tl-item">
+        <div class="tl-dot ${state}">${tlIcons[i]}</div>
+        <div class="tl-content">
+          <h5>${s.label}</h5>
+          <p>${s.desc}</p>
+          <div class="tl-time">${s.time}</div>
+        </div>
+      </div>`;
+    }).reverse().join('');
+  }
+
+  function advanceTo(step){
+    // update progress icons
+    for(let i=0;i<5;i++){
+      const el=document.getElementById('ts-'+i);
+      const lbl=document.getElementById('tsl-'+i);
+      if(!el)continue;
+      if(i<step){el.className='track-step-icon done';el.innerHTML='&#10003;';}
+      else if(i===step){el.className='track-step-icon active';el.innerHTML=steps[i].icon;}
+      else{el.className='track-step-icon';el.innerHTML=steps[i].icon;}
+      if(lbl){lbl.className='track-step-label'+(i<step?' done':i===step?' active':'');}
+    }
+    // fill bar
+    const fill=document.getElementById('track-fill');
+    if(fill)fill.style.width=steps[step].fill+'%';
+    renderTimeline(step);
+  }
+
+  advanceTo(0);
+  setTimeout(()=>advanceTo(1), 800);
+  setTimeout(()=>advanceTo(2), 2200);
+}
+
+// ===== AUTH & BACKEND INTEGRATION =====
+const API_BASE = 'http://localhost:3000/api'; // ← update to your server URL in production
+
+// ── Session helpers ────────────────────────────────────────────────────────
+function getToken() { return localStorage.getItem('ec_token'); }
+function getUser()  { try { return JSON.parse(localStorage.getItem('ec_user')); } catch { return null; } }
+function isLoggedIn() { return !!getToken(); }
+
+// ── Auth header ────────────────────────────────────────────────────────────
+function authHeader() {
+  const t = getToken();
+  return t ? { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+}
+
+// ── Place order via backend ────────────────────────────────────────────────
+async function placeOrderViaBackend(orderData) {
+  if (!isLoggedIn()) return null;
+  try {
+    const res = await fetch(API_BASE + '/orders', {
+      method: 'POST',
+      headers: authHeader(),
+      body: JSON.stringify(orderData),
+    });
+    if (res.ok) return await res.json();
+  } catch (e) { console.warn('Backend unavailable, placing order locally'); }
+  return null;
+}
+
+// ── Logout ─────────────────────────────────────────────────────────────────
+function logoutUser() {
+  localStorage.removeItem('ec_token');
+  localStorage.removeItem('ec_user');
+  updateAuthNav();
+  closeUserMenu();
+  showToast('Logged out successfully');
+}
+
+// ── User dropdown ──────────────────────────────────────────────────────────
+function toggleUserMenu() {
+  document.getElementById('user-dropdown').classList.toggle('open');
+}
+function closeUserMenu() {
+  document.getElementById('user-dropdown').classList.remove('open');
+}
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('user-menu');
+  if (menu && !menu.contains(e.target)) closeUserMenu();
+});
+
+// ── Update nav based on auth state ────────────────────────────────────────
+function updateAuthNav() {
+  const user = getUser();
+  const loggedIn = isLoggedIn() && user;
+  document.getElementById('auth-btns').style.display = loggedIn ? 'none' : 'flex';
+  document.getElementById('user-menu').style.display = loggedIn ? 'block' : 'none';
+  if (loggedIn) {
+    const initials = (user.name || 'U').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    document.getElementById('user-avatar').textContent = initials;
+    document.getElementById('user-name-nav').textContent = (user.name || 'User').split(' ')[0];
+    document.getElementById('user-email-nav').textContent = user.email || '';
+  }
+}
+
+// ── Pre-fill checkout with user info if logged in ─────────────────────────
+function prefillCheckoutFromUser() {
+  const user = getUser();
+  if (!user) return;
+  const emailEl = document.getElementById('chk-email');
+  const nameEl  = document.getElementById('chk-name');
+  if (emailEl && !emailEl.value) emailEl.value = user.email || '';
+  if (nameEl  && !nameEl.value)  nameEl.value  = user.name  || '';
+}
+
+// ── Override openCheckout to prefill + require login ──────────────────────
+const _origOpenCheckout = openCheckout;
+openCheckout = function() {
+  if (!isLoggedIn()) {
+    showToast('Please sign in to checkout');
+    setTimeout(() => window.location.href = 'login.html', 900);
+    return;
+  }
+  _origOpenCheckout();
+  setTimeout(prefillCheckoutFromUser, 50);
+};
+
+const _origOpenCheckoutFor = openCheckoutFor;
+openCheckoutFor = function(id) {
+  if (!isLoggedIn()) {
+    showToast('Please sign in to checkout');
+    setTimeout(() => window.location.href = 'login.html', 900);
+    return;
+  }
+  _origOpenCheckoutFor(id);
+  setTimeout(prefillCheckoutFromUser, 50);
+};
+
+// ── Wrap placeOrder to also call backend ──────────────────────────────────
+const _origPlaceOrder = placeOrder;
+placeOrder = async function() {
+  // Fire backend order save (non-blocking, frontend still works if API is down)
+  const activeCart = checkoutCartOverride || cart;
+  const orderData = {
+    items: activeCart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+    total: activeCart.reduce((s, i) => s + i.price * i.qty, 0),
+    address: {
+      name:    document.getElementById('chk-name')?.value,
+      email:   document.getElementById('chk-email')?.value,
+      phone:   document.getElementById('chk-phone')?.value,
+      address: document.getElementById('chk-address')?.value,
+      city:    document.getElementById('chk-city')?.value,
+      pin:     document.getElementById('chk-pin')?.value,
+    },
+    payment: currentPayMethod,
+  };
+  placeOrderViaBackend(orderData).catch(() => {});
+  _origPlaceOrder();
+};
+
+// ── Init auth nav on page load ────────────────────────────────────────────
+updateAuthNav();
+
+render();
+</script>
+</body>
+</html>
